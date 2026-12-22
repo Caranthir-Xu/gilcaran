@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilcaran_Helluin</title>
+<meta name="claude:search" content="Gilcaran_Helluin 的互动个人网站。首屏是一颗八芒星，每道芒通向一个爱好：F1 Lestappen、NHL 圣何塞鲨鱼 Willmack 和 Ivar Stenberg、羽毛球梁王和陈雨菲、Sports Tracker 小组件、华晨宇歌单、中土世界、挽救计划 Project Hail Mary、变形金刚 OPM 和大黄蜂。鲨鱼会咬奖杯，索隆之眼会盯着鼠标，每本中土书换一幅场景，机器人能变形，还有起跑、射门、颠球小游戏。Personal fan site with mini games.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Big+Shoulders+Display:wght@900&family=Kanit:ital,wght@1,800&family=Metal+Mania&family=Mrs+Saint+Delafield&family=Racing+Sans+One&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@900&display=swap">
+<style>
+:root{color-scheme:light;--red:#d9041a;--ink:#0b0b0b;--paper:#f5f5f5;--teal:#006d75;--court:#0f7f4b;--navy:#121f45;
+--sans:Archivo,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+--serif:"Noto Serif SC","Songti SC",STSong,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+h1,h2,p{margin:0}
+h2{font:900 clamp(34px,5.4vw,64px)/1.12 var(--serif);text-wrap:balance}
+a{color:inherit}
+button{font:700 16px/1 var(--sans);min-height:46px;padding:0 22px;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--red);font-weight:800;text-decoration:none}.btn:hover{background:#fff;color:var(--ink)}
+button.go{background:var(--b,var(--red));color:var(--c,#fff);border-color:var(--b,var(--red))}
+button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layer .topo path{transition:stroke .35s}
+.dark button:hover{background:#fff;color:var(--ink);border-color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section{position:relative;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.dark{background:var(--ink);color:#fff}.red{background:var(--red);color:#fff}.white{background:var(--paper)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(24px,4vw,48px)}
+.top p{max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.num{font:900 clamp(52px,9vw,120px)/.95 var(--sans);font-stretch:125%;font-variant-numeric:tabular-nums}
+.num small{font-size:.3em;font-weight:700;margin-left:.2em}
+
+#home{position:fixed;z-index:9;top:12px;left:12px;display:flex;align-items:center;min-height:52px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-radius:26px;box-shadow:0 0 0 1.5px #555;transition:opacity .3s,background .4s}
+#home svg{width:52px;height:52px;padding:5px;transition:transform .7s cubic-bezier(.3,0,.1,1)}#home path{fill:#fff}#home .me{fill:#ffd23c}
+#home span{padding-right:20px}#home.hid{opacity:0;pointer-events:none}
+#fin{position:fixed;z-index:8;bottom:0;left:0;width:70px;height:49px;padding:0;min-height:0;border:0;border-radius:0;background:none!important;pointer-events:none;will-change:transform}
+#fin svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:auto}
+#jump{position:fixed;z-index:8;left:0;bottom:-330px;width:min(560px,84vw);pointer-events:none;visibility:hidden}
+
+/* hero: the same layer twice, the second one clipped to the cursor trail */
+#hero{height:100svh;min-height:560px;padding:0;overflow:hidden;cursor:pointer;touch-action:pan-y}
+.layer{position:absolute;inset:0;--bg:#f5f5f5;--line:#dcdcdc;--s1:#e2061d;--s2:#8c0010;--kanji:#fff;--ring:#0b0b0b;--ringt:#0b0b0b;--hot:#d9041a;--deco:none;background:var(--bg);color:#0b0b0b}
+.layer.b{transition:background .35s;--bg:#0b0b0b;--line:#2c2c2c;--s1:#fff;--s2:#b4b4b4;--kanji:#0b0b0b;--ring:#d9041a;--ringt:#ff4a5a;--hot:#ff4a5a;--deco:inline;color:#fff;pointer-events:none;clip-path:circle(0)}
+.layer svg{position:absolute;display:block}
+.topo{inset:0;width:100%;height:100%}.topo path{fill:none;stroke:var(--line);stroke-width:1.5}
+.sky{position:absolute;left:50%;top:max(8px,1.4vh);width:min(100vw,calc(100svh - 8.3vw - 44px));aspect-ratio:1;transform:translateX(-50%)}
+.layer .big{inset:0;width:100%;height:100%;overflow:visible}
+.ray{transition:transform .35s cubic-bezier(.3,0,.1,1.5)}.ray.lit{transform:scale(1.13)}
+.ring{font:800 32px var(--sans);font-stretch:125%;letter-spacing:.075em;fill:var(--ringt)}
+.turn{animation:turn 90s linear infinite}
+.sky a{position:absolute;transform:translate(-50%,-50%);min-height:44px;display:grid;place-items:center;padding:0 8px;text-align:center;text-decoration:none;white-space:nowrap;font-weight:900;font-size:clamp(16px,1.75vw,25px);line-height:1.1}
+.sky a.lit,.sky a:hover{color:var(--hot)}
+.spin{transition:transform 1.3s cubic-bezier(.3,0,.1,1)}
+.wave{opacity:0}.boom .wave{animation:wave 1.2s ease-out}
+@keyframes wave{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.6);opacity:0}}
+h1{position:absolute;left:0;right:0;bottom:max(20px,3vh);text-align:center;font:900 8.3vw/.9 var(--sans);font-stretch:125%;letter-spacing:-.035em;white-space:nowrap}
+#name{overflow:hidden;padding-block:clamp(30px,5vw,70px)}
+.sign{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+.sign text{font-family:"Mrs Saint Delafield",cursive;font-size:250px;fill:var(--red);stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:900}
+
+.cat{font:900 clamp(38px,12.4vw,184px)/.95 var(--sans);font-stretch:125%;letter-spacing:-.04em;margin:0}
+.cat.zh{font-family:var(--serif);letter-spacing:0;font-size:clamp(58px,12.4vw,184px)}
+.ph{overflow:hidden;background:#222;margin:0;position:relative}.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ph:hover img{filter:none;transform:scale(1.05)}
+.cp{font:900 clamp(30px,4vw,58px)/1.1 var(--sans);font-stretch:112%;letter-spacing:-.02em;margin:0}
+/* every world is set in the lettering of its own watermark */
+.t-f1{font:400 clamp(110px,27vw,400px)/.78 "Racing Sans One",var(--sans);letter-spacing:-.03em;margin:0}
+.t-nhl{font:900 clamp(120px,25vw,380px)/.8 "Big Shoulders Display",var(--sans);letter-spacing:-.02em;margin:0}
+.t-tr{font:italic 800 clamp(50px,12.6vw,190px)/.86 Kanit,var(--sans);letter-spacing:-.04em;margin:0}
+.mars{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px}
+.t-mars{color:#ff2338;font:400 clamp(66px,16vw,250px)/.8 "Metal Mania",var(--serif);margin:0}
+/* F1: a front row, two grid slots cut on the same slant */
+.row1{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:clamp(20px,3vw,40px) calc(50% - 50vw) 0;background:#f5f5f5;height:clamp(480px,60vw,820px)}
+.row1 .ph{height:100%;aspect-ratio:1098/1390}.row1 b{font:400 clamp(110px,21vw,400px)/.8 "Racing Sans One",var(--sans);text-align:center;color:var(--navy);letter-spacing:-.03em}.row1 b:last-child{color:#dc0000}
+.strip{display:grid;grid-template-columns:540fr 600fr 1621fr;gap:clamp(8px,1vw,16px);margin:0 0 clamp(64px,9vw,120px)}.strip{grid-template-columns:1.35fr 1.78fr 1.5fr}.strip .ph:nth-child(1){aspect-ratio:1.35}.strip .ph:nth-child(2){aspect-ratio:1.78}.strip .ph:nth-child(3){aspect-ratio:1.5}
+.chk{height:44px;margin:0 calc(50% - 50vw);background:repeating-conic-gradient(#fff 0 25%,#0b0b0b 0 50%) 0 0/44px 44px}
+.capr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:clamp(18px,3vw,36px) 0}
+/* NHL */
+#nhl{padding-top:0;overflow:hidden}
+#cup{display:block;width:100vw;margin-left:calc(50% - 50vw);height:min(86vh,780px);min-height:480px;background:var(--teal);cursor:pointer;touch-action:manipulation}
+.teeth{display:block;width:100vw;margin:-1px 0 0 calc(50% - 50vw);height:clamp(34px,5vw,70px)}
+.nh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-top:clamp(20px,3vw,40px)}
+.trio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);margin:clamp(24px,4vw,56px) 0 clamp(64px,9vw,120px);align-items:start}
+.trio .a{grid-column:1/7}.trio .b{grid-column:7/10;margin-top:clamp(24px,7vw,110px)}.trio .c{grid-column:10/13}.trio .a .ph{aspect-ratio:1010/1300}.trio .a img{object-position:50% 60%}.trio .b .ph,.trio .c .ph{aspect-ratio:2/3}
+.trio .cp{margin-top:12px;font-size:clamp(24px,2.5vw,38px)}.trio .w{font-size:clamp(56px,8.6vw,132px);color:var(--teal)}
+/* badminton: the section itself is a doubles court */
+#badminton{background:var(--court);color:#fff}
+#badminton::before{content:"";position:absolute;inset:26px max(2vw,8px);border:4px solid #ffffff8c;background:linear-gradient(#ffffff8c,#ffffff8c) 5% 0/4px 100% no-repeat,linear-gradient(#ffffff8c,#ffffff8c) 95% 0/4px 100% no-repeat;pointer-events:none}
+#badminton .in{position:relative;max-width:1080px;padding:0 clamp(10px,4vw,30px)}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:end;margin:clamp(22px,4vw,54px) 0 clamp(60px,8vw,110px)}
+.arm{aspect-ratio:2000/1344;margin-top:clamp(18px,3vw,40px)}.duo .x{aspect-ratio:600/461}.duo .y{aspect-ratio:712/400;margin-top:14px}.duo .z{aspect-ratio:694/1000}
+.duo .cp{font-size:clamp(46px,8vw,112px);font-family:var(--serif);margin-top:14px}
+/* tracker */
+#tracker{overflow:hidden}
+.cards{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3vw,44px);margin-top:clamp(36px,6vw,80px);perspective:1400px}
+.cards img{display:block;width:min(100%,340px);height:auto;border-radius:22px;transition:transform .5s,filter .4s;transform:rotate(var(--r)) translateY(var(--y))}
+.cards img:hover{transform:rotate(0) translateY(0) scale(1.04)}
+
+.lights{display:flex;justify-content:center;gap:clamp(8px,2.2vw,28px);margin:auto}
+.lights i{width:clamp(50px,8vw,96px);border-radius:16px;background:#1d1d1d;padding:12%;padding:clamp(7px,1.4vw,16px);display:grid;gap:10px}
+.lights i::before,.lights i::after{content:"";aspect-ratio:1;border-radius:50%;background:#333}
+.lights .on::before,.lights .on::after{background:radial-gradient(circle at 38% 34%,#ff6b6b,#f0081f 55%)}
+#f1{overflow:hidden}
+#pad{display:block;width:100%;border:0;border-radius:0;padding:0;color:#fff;font:inherit;text-align:center;touch-action:manipulation}
+#pad:hover{background:none;color:#fff}
+.track{position:relative;margin:34px calc(-1*max(5vw,16px)) 26px;height:clamp(190px,30vw,330px);background:linear-gradient(#0000 49%,#fff6 49% 50.5%,#0000 50.5%) #262626;border-block:8px solid;border-image:repeating-linear-gradient(90deg,#d9041a 0 44px,#fff 44px 88px) 8}
+.car{position:absolute;bottom:6%;left:58%;width:clamp(230px,40vw,480px);margin-left:calc(clamp(230px,40vw,480px)/-2)}
+
+.car.back{bottom:54%;left:42%}
+
+.rink{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,4vw,56px);align-items:center}
+#ice{display:block;width:100%;height:auto;cursor:crosshair;border-radius:28px;background:#fff;touch-action:manipulation}
+#say{font:900 clamp(26px,3vw,38px)/1.3 var(--serif);margin:10px 0 18px;min-height:1.3em}
+
+#court{display:block;width:100%;height:min(62vh,520px);min-height:340px;touch-action:pan-y;cursor:none;overflow:visible}
+#badminton{overflow:hidden}#badminton button:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+#hua{padding-bottom:clamp(300px,46vw,640px);overflow:hidden}#hua .in{position:relative;z-index:1}
+#mars{position:absolute;left:50%;top:calc(100% - clamp(300px,42vw,600px));width:max(1100px,130vw);margin-left:calc(max(1100px,130vw)/-2);height:auto}#mars g{animation:turn 240s linear infinite}
+.field{aspect-ratio:3/2;margin-top:clamp(26px,4vw,56px)}.live{display:flex;gap:clamp(8px,1vw,16px);margin-top:clamp(8px,1vw,16px)}.live .ph{flex:var(--a) 1 0;aspect-ratio:var(--a)}
+.songs{margin:clamp(34px,5vw,70px) 0 clamp(40px,6vw,80px);padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5em;font:900 clamp(38px,7.4vw,112px)/1.22 var(--serif)}
+.songs li:nth-child(3n+2){font-size:.72em}.songs li:nth-child(3n){font-size:1.16em}
+.songs a{text-decoration:none;display:block;min-height:44px;transition:color .2s,transform .3s;background:linear-gradient(var(--red),var(--red)) 0 88%/0 .09em no-repeat;transition:background-size .35s,color .2s}
+.songs a:hover,.songs a:focus-visible{background-size:100% .09em;color:#ff4a5a}
+#dots{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#dots i{width:24px;height:24px;border-radius:50%;border:3px solid #0b0b0b}#dots .y{background:var(--red);border-color:var(--red)}#dots .n{background:#0b0b0b}
+#books{overflow:hidden;padding-bottom:0}
+#books{--sky:#1b0604;--glow:#ff4a12;--lit:#6e1a0c;--gr:#0b0504;--tx:#fff;background:var(--sky);color:var(--tx);padding-top:0;transition:background .8s,color .8s}
+#books .in{max-width:none}#books h2{position:absolute;z-index:2;left:0;right:0;top:86px;padding:0 max(5vw,16px);font-size:clamp(58px,7.4vw,132px);pointer-events:none}
+#land{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(480px,66vw,max(480px,calc(100svh - 215px)));touch-action:pan-y}
+#land .m{opacity:0;transform:translateY(70px);transition:opacity .6s,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}#land .m.on{opacity:1;transform:none;pointer-events:auto}
+#land .lit{fill:var(--lit)}#land .gr{fill:var(--gr)}#land .lit,#land .gr{transition:fill .8s}#land .gl{stop-color:var(--glow);transition:stop-color .8s}
+.flame{animation:flick 1.7s ease-in-out infinite alternate}@keyframes flick{0%{transform:scale(1,1)}40%{transform:scale(1.05,.94)}70%{transform:scale(.98,1.08)}100%{transform:scale(1.03,1)}}
+#lid{transition:transform .13s;cursor:pointer}#lid.shut{transform:scaleY(.04)}
+.low{background:var(--gr);margin:-1px calc(50% - 50vw) 0;padding:0 max(5vw,16px);transition:background .8s}.low .shelf{max-width:1240px;margin:auto}.low .plank{margin:0 calc(-1*max(5vw,16px))}
+.shelf{display:flex;align-items:end;gap:5px;overflow-x:auto;padding:46px 0 0;scrollbar-width:none;position:relative}
+.shelf button{flex:1 0 clamp(58px,8vw,104px);border:0;border-radius:3px 3px 0 0;padding:20px 0;writing-mode:vertical-rl;font:900 clamp(20px,2.3vw,30px)/1 var(--serif);letter-spacing:.08em;background:var(--k);color:var(--t);display:flex;align-items:center;justify-content:space-between;box-shadow:inset 9px 0 0 #ffffff1c,inset -7px 0 0 #0003;transition:transform .35s}
+.shelf button:hover{background:var(--k);color:var(--t);transform:translateY(-14px)}.shelf [aria-pressed=true]{transform:translateY(-34px)!important}
+.shelf svg{width:26px;fill:currentColor;flex:none}
+.shelf button:focus-visible{outline-offset:-7px}
+.plank{height:22px;background:var(--red);margin:0 calc(50% - 50vw);position:relative}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:center}.split .row{margin-top:32px}
+#film{overflow:hidden}#film button:hover{background:#fff;color:var(--ink);border-color:#fff}
+#space{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+#ship{transform-origin:350px 300px}.run #ship{animation:turn 7s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+#crew,#eng,#rope{transition:transform 1.6s cubic-bezier(.6,0,.2,1)}#rope{transform:scaleX(0);transform-origin:350px 300px}.run #rope{transform:none}
+.run #crew{transform:translateX(105px)}.run #eng{transform:translateX(-105px)}
+.bot{display:block;width:100%;height:auto;cursor:pointer}
+.bot g{transition:transform .9s cubic-bezier(.7,-.15,.2,1.1)}
+.bot:not(.on) .hd{transform:translateY(112px)}.bot:not(.on) .al{transform:translate(96px,-14px)}.bot:not(.on) .ar{transform:translate(-96px,-14px)}
+.bot:not(.on) .lg{transform:translateY(-240px)}.bot:not(.on) .wh{transform:translateY(-62px)}.bot:not(.on) .all{transform:translateY(205px)}.bot:not(.on) .tr{transform:translateY(130px)}.bot:not(.on) .gun{transform:translate(-170px,-132px)}
+.bots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw;margin:clamp(20px,3vw,40px) calc(50% - 50vw) 0;padding:clamp(20px,3vw,44px) max(3vw,calc(50vw - 560px)) 0;background:linear-gradient(100deg,#1d3c8f 50%,#4b2187 50.1%)}
+.vs{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:clamp(22px,3vw,44px) 0}.vs p{font-size:clamp(80px,21vw,320px);line-height:.8}.vs i{font-style:normal;color:#1d3c8f}.vs i+i{color:var(--ink)}.vs i+i+i{color:#4b2187}
+.bee{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:3vw;margin:clamp(20px,3vw,40px) calc(-1*max(5vw,16px)) calc(-1*clamp(64px,9vw,120px));padding:clamp(48px,6vw,90px) max(5vw,16px) 0;background:linear-gradient(100deg,#ffc400 48%,#0b0b0b 48.1% 50%,#ffc400 50.1% 51.6%,#0b0b0b 51.7%)}
+.bee button{background:#0b0b0b;border-color:#0b0b0b;color:#ffc400;margin:26px 0 60px}.bee .bot{max-width:560px;margin:auto}
+.bot .cab,.bot .bp,.bot .wl,.bot .wr{transition:transform .9s cubic-bezier(.7,-.15,.2,1.1)}.on .cab{transform:translateY(98px)}.on .bp{transform:translateY(-104px)}.bot:not(.on) .wl{transform:translate(104px,96px)}.bot:not(.on) .wr{transform:translate(-104px,96px)}
+
+
+
+.en{font:900 clamp(25px,3.7vw,54px)/1.02 var(--sans);font-stretch:125%;letter-spacing:-.03em;color:#ffb000;margin-top:14px}
+#rocky{display:block;position:relative;z-index:2;width:min(100%,385px);height:auto;margin-top:clamp(28px,4vw,56px);cursor:pointer;overflow:visible}
+#rocky .arm{transform-box:view-box;transform-origin:330px 132px}
+#rocky.hi .arm{animation:wv .34s ease-in-out 6 alternate}#rocky.hi .bd{animation:hop .34s ease-in-out 6 alternate}
+@keyframes wv{0%{transform:rotate(-13deg)}100%{transform:rotate(13deg)}}@keyframes hop{to{transform:translateY(-9px)}}
+#anime{background:radial-gradient(#0b0b0b1f 22%,#0000 24%) 0 0/16px 16px var(--paper)}
+
+footer{background:var(--red);color:#fff;padding:clamp(48px,7vw,96px) max(5vw,16px) 28px;overflow:hidden}
+footer .sign text{stroke:#fff;fill:#fff;stroke-dasharray:none}footer .sign{cursor:default;max-width:1100px;margin:auto}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-weight:700;align-items:center}
+footer a{display:inline-grid;align-items:center;min-height:44px}details{margin-top:8px;font-size:14px}summary{cursor:pointer;padding:12px 0}details p{margin:4px 0}details a{display:inline;min-height:0}
+
+@media(max-width:760px){
+h1{font-size:15.6vw}h1 span{display:block}
+.sky{top:max(64px,calc((100svh - 31vw - 24px - 100vw)/2));width:min(100vw,calc(100svh - 31vw - 90px))}
+.ring{font-size:31px;letter-spacing:.02em}
+.rink,.split,.duo{grid-template-columns:minmax(0,1fr)}
+.shelf button{flex-basis:56px}section{padding-top:92px}#nhl{padding-top:0}
+.row1{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.row1 .ph{order:-1;grid-column:1/-1;height:auto;width:100%}.row1 b{font-size:42vw;padding:.12em 0}
+.strip{grid-template-columns:1.35fr 1.78fr}.strip .ph:nth-child(3){grid-column:1/-1}.live{display:grid;grid-template-columns:1fr 1fr}.live .ph{aspect-ratio:2/3}
+#cup{height:min(66svh,540px)}.t-f1{font-size:46vw}
+.trio .a{grid-column:1/-1}.trio .b{grid-column:1/7;margin-top:0}.trio .c{grid-column:7/13}.trio .w{font-size:16vw}
+#badminton{padding-inline:22px}
+#books{padding-top:120px}#land{height:clamp(420px,calc(100svh - 300px),560px)}
+.bee{grid-template-columns:minmax(0,1fr);background:linear-gradient(172deg,#ffc400 43%,#0b0b0b 43.2% 45%,#ffc400 45.2% 46.6%,#0b0b0b 46.8%)}.bee button{margin-bottom:46px}
+.cards{gap:10px}.cards img{border-radius:9px}
+#fin{width:52px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jump{display:none}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a id="home" class="hid" href="#hero" aria-label="回到八芒星"><svg viewBox="-54 -54 108 108" aria-hidden="true"><path d="M0 0L0.0 -50.0L6.1 -14.8L0 0L-6.1 -14.8L0.0 -50.0Z"/><path d="M0 0L25.5 -25.5L14.8 -6.1L0 0L6.1 -14.8L25.5 -25.5Z"/><path d="M0 0L50.0 0.0L14.8 6.1L0 0L14.8 -6.1L50.0 0.0Z"/><path d="M0 0L25.5 25.5L6.1 14.8L0 0L14.8 6.1L25.5 25.5Z"/><path d="M0 0L0.0 50.0L-6.1 14.8L0 0L6.1 14.8L0.0 50.0Z"/><path d="M0 0L-25.5 25.5L-14.8 6.1L0 0L-6.1 14.8L-25.5 25.5Z"/><path d="M0 0L-50.0 0.0L-14.8 -6.1L0 0L-14.8 6.1L-50.0 0.0Z"/><path d="M0 0L-25.5 -25.5L-6.1 -14.8L0 0L-14.8 -6.1L-25.5 -25.5Z"/></svg><span></span></a>
+
+<section id="hero" aria-label="首页">
+<div class="layer">
+<svg class="topo" aria-hidden="true"><path/></svg>
+<div class="sky"><svg class="big" viewBox="-500 -500 1000 1000" aria-hidden="true"><g style="display:var(--deco)" fill="#fff"><circle cx="-750" cy="-450" r="1.5"/><circle cx="-353" cy="-239" r="2.5"/><circle cx="44" cy="-28" r="3.5"/><circle cx="441" cy="183" r="4.5"/><circle cx="-662" cy="394" r="1.5"/><circle cx="-265" cy="-295" r="2.5"/><circle cx="132" cy="-84" r="3.5"/><circle cx="529" cy="127" r="4.5"/><circle cx="-574" cy="338" r="1.5"/><circle cx="-177" cy="-351" r="2.5"/><circle cx="220" cy="-140" r="3.5"/><circle cx="617" cy="71" r="4.5"/><circle cx="-486" cy="282" r="1.5"/><circle cx="-89" cy="-407" r="2.5"/><circle cx="308" cy="-196" r="3.5"/><circle cx="705" cy="15" r="4.5"/><circle cx="-398" cy="226" r="1.5"/><circle cx="-1" cy="437" r="2.5"/><circle cx="396" cy="-252" r="3.5"/><circle cx="-707" cy="-41" r="4.5"/><circle cx="-310" cy="170" r="1.5"/><circle cx="87" cy="381" r="2.5"/><circle cx="484" cy="-308" r="3.5"/><circle cx="-619" cy="-97" r="4.5"/><circle cx="-222" cy="114" r="1.5"/><circle cx="175" cy="325" r="2.5"/><circle cx="572" cy="-364" r="3.5"/><circle cx="-531" cy="-153" r="4.5"/><circle cx="-134" cy="58" r="1.5"/><circle cx="263" cy="269" r="2.5"/><circle cx="660" cy="-420" r="3.5"/><circle cx="-443" cy="-209" r="4.5"/><circle cx="-46" cy="2" r="1.5"/><circle cx="351" cy="213" r="2.5"/><circle cx="748" cy="424" r="3.5"/><circle cx="-355" cy="-265" r="4.5"/><circle cx="42" cy="-54" r="1.5"/><circle cx="439" cy="157" r="2.5"/><circle cx="-664" cy="368" r="3.5"/><circle cx="-267" cy="-321" r="4.5"/><circle cx="130" cy="-110" r="1.5"/><circle cx="527" cy="101" r="2.5"/><circle cx="-576" cy="312" r="3.5"/><circle cx="-179" cy="-377" r="4.5"/><circle cx="218" cy="-166" r="1.5"/><circle cx="615" cy="45" r="2.5"/></g>
+<g fill="none" stroke="var(--ring)"><circle r="285" stroke-width="2.5"/><circle r="334" stroke-width="2.5"/></g>
+<g class="turn"><path id="rp" d="M0-300A300 300 0 1 1-.1-300" fill="none"/><text class="ring"><textPath href="#rp" textLength="1880">Elen síla lúmenn’ omentielvo ✶ Elen síla lúmenn’ omentielvo ✶ </textPath></text></g>
+<circle class="wave" r="200" fill="none" stroke="var(--s1)" stroke-width="12"/>
+<g class="aim"><g class="spin"><g class="ray" data-r="0"><path d="M0 0L0.0 -400.0L-36.7 -88.7Z" fill="var(--s1)"/><path d="M0 0L0.0 -400.0L36.7 -88.7Z" fill="var(--s2)"/></g><g class="ray" data-r="1"><path d="M0 0L185.3 -185.3L36.7 -88.7Z" fill="var(--s1)"/><path d="M0 0L185.3 -185.3L88.7 -36.7Z" fill="var(--s2)"/></g><g class="ray" data-r="2"><path d="M0 0L400.0 0.0L88.7 -36.7Z" fill="var(--s1)"/><path d="M0 0L400.0 0.0L88.7 36.7Z" fill="var(--s2)"/></g><g class="ray" data-r="3"><path d="M0 0L185.3 185.3L88.7 36.7Z" fill="var(--s1)"/><path d="M0 0L185.3 185.3L36.7 88.7Z" fill="var(--s2)"/></g><g class="ray" data-r="4"><path d="M0 0L0.0 400.0L36.7 88.7Z" fill="var(--s1)"/><path d="M0 0L0.0 400.0L-36.7 88.7Z" fill="var(--s2)"/></g><g class="ray" data-r="5"><path d="M0 0L-185.3 185.3L-36.7 88.7Z" fill="var(--s1)"/><path d="M0 0L-185.3 185.3L-88.7 36.7Z" fill="var(--s2)"/></g><g class="ray" data-r="6"><path d="M0 0L-400.0 0.0L-88.7 36.7Z" fill="var(--s1)"/><path d="M0 0L-400.0 0.0L-88.7 -36.7Z" fill="var(--s2)"/></g><g class="ray" data-r="7"><path d="M0 0L-185.3 -185.3L-88.7 -36.7Z" fill="var(--s1)"/><path d="M0 0L-185.3 -185.3L-36.7 -88.7Z" fill="var(--s2)"/></g></g></g></svg><a href="#f1" data-r="0" style="left:50.0%;top:5.8%">F1</a><a href="#nhl" data-r="1" style="left:77.7%;top:22.3%">NHL</a><a href="#badminton" data-r="2" style="left:90.0%;top:54.8%">羽毛球</a><a href="#tracker" data-r="3" style="left:77.7%;top:77.7%">Sports<br>Tracker</a><a href="#hua" data-r="4" style="left:50.0%;top:94.2%">华晨宇</a><a href="#books" data-r="5" style="left:22.3%;top:77.7%">中土世界</a><a href="#film" data-r="6" style="left:10.0%;top:54.8%">挽救计划</a><a href="#anime" data-r="7" style="left:22.3%;top:22.3%">变形金刚</a></div>
+<h1><span>Gilcaran</span><span>_Helluin</span></h1>
+</div>
+</section>
+
+<section id="name" class="dark" aria-label="签名"><svg class="sign" id="sig" viewBox="0 0 1240 300" role="img" aria-label="Gilcaran Helluin 手写签名"><text x="620" y="205" text-anchor="middle">Gilcaran Helluin</text></svg></section>
+
+<section id="f1" class="dark"><div class="in">
+<h2 class="t-f1">F1</h2>
+<div class="row1"><b>3</b><figure class="ph"><img src="img/f1-main.jpg" alt="维斯塔潘和勒克莱尔并肩的背影"></figure><b>16</b></div><div class="chk"></div>
+<div class="capr"><p class="cp">Lestappen</p></div><div class="strip"><figure class="ph"><img src="img/f1-kart.jpg" alt="少年时期的维斯塔潘和勒克莱尔"></figure><figure class="ph"><img src="img/f1-face.jpg" alt="两顶头盔面对面"></figure><figure class="ph"><img src="img/f1-visor.jpg" alt="勒克莱尔和维斯塔潘戴着头盔对视"></figure></div>
+<div class="top"><h2>五盏红灯熄灭，起步</h2></div>
+<button id="pad" aria-label="起跑灯，点击开始，灯灭再点一次">
+<span class="lights" id="lights"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="track" style="display:block"><svg class="car" id="car" viewBox="0 0 640 160"><ellipse cx="320" cy="146" rx="300" ry="8" fill="#111"/>
+<path d="M22 24H92V40H40L64 96H44L20 50Z" fill="#fff"/><path d="M42 106L70 74L190 62C222 34 262 22 296 26L318 50L372 58C450 66 530 88 606 116L604 130H60Z" fill="#d9041a"/>
+<path d="M190 62C222 34 262 22 296 26L300 36C262 40 230 56 206 82L90 92L70 74Z" fill="#8f0010"/><path d="M220 96H410L440 130H200Z" fill="#0b0b0b"/><path d="M230 84H400L410 96H220Z" fill="#fff"/>
+<circle cx="336" cy="42" r="17" fill="#fff"/><path d="M338 36H354V46H338Z" fill="#0b0b0b"/><path d="M292 30C320 14 356 16 384 58" fill="none" stroke="#0b0b0b" stroke-width="7"/>
+<path d="M552 118H632V134H540Z" fill="#fff"/><path d="M624 96H634V134H624Z" fill="#0b0b0b"/>
+<g fill="#0b0b0b" stroke="#777" stroke-width="2"><circle cx="134" cy="110" r="38"/><circle cx="494" cy="112" r="35"/></g><g fill="none" stroke="#d9041a" stroke-width="4"><circle cx="134" cy="110" r="25"/><circle cx="494" cy="112" r="23"/></g><g fill="#ddd"><circle cx="134" cy="110" r="11"/><circle cx="494" cy="112" r="10"/></g>
+</svg></span>
+<span class="num" id="ms" aria-live="polite">点击开始</span></button>
+<p id="rec" style="text-align:center;margin-top:12px;min-height:1.65em"></p>
+</div></section>
+
+<section id="nhl" class="white"><div class="in">
+<svg id="cup" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" role="button" tabindex="0" aria-label="鲨鱼和奖杯，点哪里咬哪里">
+<defs><mask id="bm" maskUnits="userSpaceOnUse" x="-200" y="0" width="400" height="820"><path d="M-200 0H200V820H-200Z" fill="#fff"/><g id="bites"></g></mask></defs>
+<g id="cupg" transform="translate(720 24) scale(.93)"><g mask="url(#bm)"><path d="M-108 40Q0 62 108 40Q104 128 44 146H-44Q-104 128-108 40Z" fill="#d6d6d6" stroke="#0b0b0b" stroke-width="7"/><path d="M-98 58Q-92 116-46 136Q-68 90-66 60Z" fill="#fff"/><path d="M62 58Q58 110 40 136Q92 116 98 56Z" fill="#8a8a8a"/><path d="M-34 74Q0 58 38 74Q26 104 2 112Q-24 100-34 74Z" fill="#0b0b0b"/><ellipse cy="40" rx="108" ry="17" fill="#0b0b0b"/><ellipse cy="37" rx="94" ry="9" fill="#777"/><path d="M-52 146H52V180H-52Z" fill="#c9c9c9"/><path d="M-52 146H-29V180H-52Z" fill="#fff"/><path d="M32 146H52V180H32Z" fill="#8a8a8a"/><path d="M-16 153L18 151L16 175L-17 173Z" fill="#0b0b0b"/><path d="M-52 146Q0 153 52 146V180Q0 187 -52 180Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-60 180H60V214H-60Z" fill="#c9c9c9"/><path d="M-60 180H-34V214H-60Z" fill="#fff"/><path d="M37 180H60V214H37Z" fill="#8a8a8a"/><path d="M-18 187L20 185L18 209L-20 207Z" fill="#0b0b0b"/><path d="M-60 180Q0 187 60 180V214Q0 221 -60 214Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-68 214H68V248H-68Z" fill="#c9c9c9"/><path d="M-68 214H-38V248H-68Z" fill="#fff"/><path d="M42 214H68V248H42Z" fill="#8a8a8a"/><path d="M-20 221L23 219L20 243L-22 241Z" fill="#0b0b0b"/><path d="M-68 214Q0 221 68 214V248Q0 255 -68 248Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-76 248H76V286H-76Z" fill="#c9c9c9"/><path d="M-76 248H-43V286H-76Z" fill="#fff"/><path d="M47 248H76V286H47Z" fill="#8a8a8a"/><path d="M-23 256L26 254L23 280L-25 278Z" fill="#0b0b0b"/><path d="M-76 248Q0 255 76 248V286Q0 293 -76 286Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-76 286Q-128 294-140 336H140Q128 294 76 286Z" fill="#d6d6d6" stroke="#0b0b0b" stroke-width="7"/><path d="M-112 312H112M-122 324H122" stroke="#0b0b0b" stroke-width="7" stroke-dasharray="5 7"/><path d="M-140 336H140V408H-140Z" fill="#c9c9c9"/><path d="M-140 336H-78V408H-140Z" fill="#fff"/><path d="M87 336H140V408H87Z" fill="#8a8a8a"/><path d="M-42 350L48 348L42 396L-46 394Z" fill="#0b0b0b"/><path d="M-140 336Q0 343 140 336V408Q0 415 -140 408Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-140 408H140V492H-140Z" fill="#c9c9c9"/><path d="M-140 408H-78V492H-140Z" fill="#fff"/><path d="M87 408H140V492H87Z" fill="#8a8a8a"/><path d="M-42 425L48 421L42 479L-46 475Z" fill="#0b0b0b"/><path d="M-140 408Q0 415 140 408V492Q0 499 -140 492Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-140 492H140V576H-140Z" fill="#c9c9c9"/><path d="M-140 492H-78V576H-140Z" fill="#fff"/><path d="M87 492H140V576H87Z" fill="#8a8a8a"/><path d="M-42 509L48 505L42 563L-46 559Z" fill="#0b0b0b"/><path d="M-140 492Q0 499 140 492V576Q0 583 -140 576Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-140 576H140V648H-140Z" fill="#c9c9c9"/><path d="M-140 576H-78V648H-140Z" fill="#fff"/><path d="M87 576H140V648H87Z" fill="#8a8a8a"/><path d="M-42 590L48 588L42 636L-46 634Z" fill="#0b0b0b"/><path d="M-140 576Q0 583 140 576V648Q0 655 -140 648Z" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M-150 648H150L166 692Q0 714-166 692Z" fill="#0b0b0b"/><path d="M-120 666H-30" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g id="edges" fill="none" stroke="#0b0b0b" stroke-width="7"></g></g>
+<g id="shk"><g id="shb"><path d="M96 158L14 40Q92 74 150 130ZM92 172Q58 214 22 262Q104 236 146 192Z" fill="#0b0b0b"/><path d="M252 88Q272 24 356 0Q340 46 372 88Z" fill="#0b0b0b"/><path d="M84 164C170 92 300 62 424 84C500 98 566 128 606 160C590 176 560 182 524 182L436 190L500 236C420 262 300 262 210 226C150 204 110 186 84 164Z" fill="#0b0b0b"/>
+<path d="M150 196C250 226 330 216 436 190L500 236C420 262 300 262 210 226C188 218 168 208 150 196Z" fill="#fff"/><path d="M436 190L596 170L500 236Z" fill="#d9041a"/><path d="M462 187L472 208L484 184L496 206L508 182L520 203L532 180L543 198L554 177L563 190L574 173L524 182Z" fill="#fff"/><path d="M462 209L474 192L482 223L494 206L500 236Z" fill="#fff"/>
+<path d="M316 214C300 270 262 306 210 322C220 284 226 252 238 226Z" fill="#0b0b0b"/><path d="M362 130Q350 164 364 200M384 128Q372 162 386 198M406 128Q394 160 408 194" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M482 128L530 142Q508 158 486 146Z" fill="#fff"/><circle cx="507" cy="144" r="6" fill="#0b0b0b"/><path d="M474 118L536 138" stroke="#0b0b0b" stroke-width="8" stroke-linecap="round"/></g></g></svg>
+<svg class="teeth" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V6L1170 58L1140 6L1100 44L1060 6L1020 60L980 6L940 46L900 6L860 58L820 6L780 42L740 6L700 60L660 6L620 46L580 6L540 58L500 6L460 44L420 6L380 60L340 6L300 46L260 6L220 58L180 6L140 42L100 6L50 60L0 6Z" fill="#006d75"/></svg>
+<div class="nh"><h2 class="t-nhl">NHL</h2><button id="newcup">换一座新奖杯</button></div>
+<div class="trio"><div class="a"><div class="ph"><img src="img/willmack.jpg" alt="2 号史密斯和 71 号塞莱布里尼"></div><p class="cp w">Willmack</p></div>
+<div class="b"><div class="ph"><img src="img/stenberg.jpg" alt="伊瓦尔·斯滕贝里" style="object-position:50% 20%"></div><p class="cp">Ivar Stenberg</p></div><div class="c"><div class="ph"><img src="img/sharkie.jpg" alt="挥舞彩虹旗的鲨鱼吉祥物"></div><p class="cp">SJ Sharkie</p></div></div>
+<div class="top"><h2>十次射门，能进几个</h2></div>
+<div class="rink"><svg id="ice" viewBox="0 0 640 500" aria-label="冰球球门，点击射门">
+<defs><pattern id="net" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H17M0 0V17" stroke="#a8a8a8" stroke-width="2"/></pattern></defs>
+<path d="M0 0H640V190H0Z" fill="#0b0b0b"/><path d="M0 150H640V190H0Z" fill="#d9041a"/><path d="M0 142H640V150H0Z" fill="#fff"/><path d="M0 190H640V500H0Z" fill="#fafafa"/>
+<path d="M40 500L190 190M300 500L350 190M560 500L500 190" stroke="#ececec" stroke-width="5"/>
+<path d="M0 326H640V334H0Z" fill="#d9041a"/><ellipse cx="320" cy="334" rx="250" ry="62" fill="#f7c9ce" stroke="#d9041a" stroke-width="5"/>
+<path d="M0 190H640V326H0Z" fill="#fafafa"/><path d="M0 326H640V334H0Z" fill="#d9041a"/>
+<path d="M110 66H530V330H110Z" fill="#fff" opacity=".93"/><path d="M110 66H530V330H110Z" fill="url(#net)"/><path d="M110 332V66H530V332" fill="none" stroke="#d9041a" stroke-width="14" stroke-linejoin="round"/>
+<g id="goalie"><ellipse cy="3" rx="78" ry="9" fill="#0002"/>
+<path d="M-60 0L-54-82Q-30-96-9-80L-9 0ZM60 0L54-82Q30-96 9-80L9 0Z" fill="#fff" stroke="#0b0b0b" stroke-width="5"/><path d="M-57-36H-9V-24H-58ZM57-36H9V-24H58Z" fill="#d9041a"/><path id="plug" visibility="hidden" d="M-12-82H12V0H-12Z" fill="#fff" stroke="#0b0b0b" stroke-width="5"/>
+<path d="M-46-146Q0-168 46-146L56-74H-56Z" fill="#d9041a" stroke="#0b0b0b" stroke-width="5"/><path d="M-53-96H53L55-82H-55Z" fill="#fff"/>
+<path d="M-44-142L-78-108L-60-92L-40-112ZM44-142L78-108L60-92L40-112Z" fill="#d9041a" stroke="#0b0b0b" stroke-width="5"/>
+<circle cx="-78" cy="-100" r="21" fill="#0b0b0b"/><path d="M62-124H92V-76H62Z" fill="#fff" stroke="#0b0b0b" stroke-width="5"/><path d="M78-80L30-4H-30V6H36L88-76Z" fill="#0b0b0b"/>
+<path d="M-24-178Q0-206 24-178V-156Q0-136-24-156Z" fill="#fff" stroke="#0b0b0b" stroke-width="5"/><path d="M-16-172H16M-16-162H16M-6-178V-154M6-178V-154" stroke="#0b0b0b" stroke-width="3"/></g>
+<g id="puck" transform="translate(320 452)"><ellipse cy="9" rx="31" ry="12" fill="#000"/><path d="M-31 0H31V9H-31Z"/><ellipse rx="31" ry="12" fill="#333"/></g></svg>
+<div><p class="num"><span id="goals">0</span><small>进 / <span id="shots">0</span> 射</small></p><div id="dots" aria-hidden="true"></div><p id="say" aria-live="polite">轮到你了</p>
+<div class="row" id="aims"></div><div class="row" style="margin-top:16px"><button id="again" class="go">重新开始</button><span id="nb"></span></div></div></div></div></section>
+
+<section id="badminton"><div class="in">
+<h2 class="cat zh">羽毛球</h2><div class="ph arm"><img src="img/lw-arm.jpg" alt="梁王掰手腕"></div><div class="duo"><div><div class="ph x"><img src="img/lw-top.jpg" alt="俯拍的双打跑位"></div><div class="ph y"><img src="img/lw-court.jpg" alt="双打接发准备"></div><p class="cp">梁王</p></div><div><div class="ph z"><img src="img/chen.jpg" alt="陈雨菲"></div><p class="cp">陈雨菲</p></div></div>
+<div class="top"><div><h2>别让球落地</h2></div><div class="row"><p class="num" style="margin-right:20px"><span id="rally">0</span><small>拍</small></p><button id="serve" class="go" style="--b:#fff;--c:#0b0b0b">发球</button></div></div>
+<svg id="court" aria-label="羽毛球颠球游戏"></svg>
+<p id="bbest" style="min-height:1.65em"></p></div></section>
+
+<section id="tracker" class="dark"><div class="in"><h2 class="t-tr">Sports<br>Tracker</h2>
+<div class="cards"><img src="img/w-f1.png" width="338" height="790" alt="Sports Tracker 的 F1 卡片" style="--r:-5deg;--y:34px"><img src="img/w-nhl.png" width="361" height="709" alt="Sports Tracker 的 NHL 卡片" style="--r:2deg;--y:0px"><img src="img/w-badminton.png" width="349" height="675" alt="Sports Tracker 的羽毛球卡片" style="--r:6deg;--y:46px"></div>
+<div class="row" style="justify-content:center;margin-top:clamp(70px,8vw,110px)"><a class="btn" href="https://github.com/Caranthir-Xu/sports-tracker-widget" target="_blank" rel="noopener">在 GitHub 上看</a></div></div></section>
+
+<section id="hua" class="dark"><div class="in">
+<div class="mars"><h2 class="cat zh">华晨宇</h2><p class="t-mars" aria-hidden="true">Mars</p></div>
+<figure class="ph field"><img src="img/hua-field.jpg" alt="华晨宇披着灰色毛呢站在草原上"></figure><div class="live"><figure class="ph" style="--a:.75"><img src="img/hua-camera.jpg" alt="蓝天下，华晨宇举着相机"></figure><figure class="ph" style="--a:.574"><img src="img/stage-1.jpg" alt="华晨宇在舞台上仰头，手握红色话筒"></figure><figure class="ph" style="--a:.667"><img src="img/stage-2.jpg" alt="华晨宇在舞台上对着立式话筒演唱"></figure><figure class="ph" style="--a:.664"><img src="img/stage-3.jpg" alt="华晨宇在舞台上闭眼仰头"></figure></div>
+<ul class="songs"><li><a href="https://www.bilibili.com/video/BV1Ds4y1y7ob/" target="_blank" rel="noopener">疯人院</a></li>
+<li><a href="https://www.bilibili.com/video/BV1HT421S7CH/" target="_blank" rel="noopener">好想爱这个世界啊</a></li>
+<li><a href="https://www.bilibili.com/video/BV1Ss4peuEzV/" target="_blank" rel="noopener">不重逢</a></li>
+<li><a href="https://www.bilibili.com/video/BV14i421z7Ww/" target="_blank" rel="noopener">温暖的房子</a></li>
+<li><a href="https://www.bilibili.com/video/BV1AD421K7Ha/" target="_blank" rel="noopener">向阳而生 日出版</a></li>
+<li><a href="https://www.bilibili.com/video/BV1iB7dz1EPm/" target="_blank" rel="noopener">怪诞心理学</a></li>
+</ul>
+</div><svg id="mars" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="500" fill="#ff2338" opacity=".16"/><g style="transform-origin:500px 500px"><circle cx="500" cy="500" r="490" fill="#d90f18"/><path d="M60 330Q300 250 470 330T900 300M30 560Q260 480 520 590T970 540M130 780Q380 700 560 800T880 760M250 120Q420 190 760 110" fill="none" stroke="#9c0716" stroke-width="26" stroke-linecap="round" opacity=".6"/><ellipse cx="392" cy="717" rx="23" ry="19" fill="#7d0412"/><ellipse cx="394" cy="720" rx="20" ry="14" fill="#b80a1c"/><ellipse cx="814" cy="654" rx="13" ry="10" fill="#7d0412"/><ellipse cx="816" cy="656" rx="11" ry="8" fill="#b80a1c"/><ellipse cx="820" cy="622" rx="5" ry="4" fill="#7d0412"/><ellipse cx="820" cy="623" rx="4" ry="3" fill="#b80a1c"/><ellipse cx="299" cy="589" rx="8" ry="6" fill="#7d0412"/><ellipse cx="300" cy="590" rx="7" ry="5" fill="#b80a1c"/><ellipse cx="116" cy="697" rx="6" ry="5" fill="#7d0412"/><ellipse cx="117" cy="698" rx="5" ry="4" fill="#b80a1c"/><ellipse cx="563" cy="870" rx="26" ry="21" fill="#7d0412"/><ellipse cx="566" cy="875" rx="22" ry="16" fill="#b80a1c"/><ellipse cx="225" cy="355" rx="30" ry="24" fill="#7d0412"/><ellipse cx="228" cy="360" rx="25" ry="18" fill="#b80a1c"/><ellipse cx="922" cy="627" rx="10" ry="8" fill="#7d0412"/><ellipse cx="923" cy="629" rx="8" ry="6" fill="#b80a1c"/><ellipse cx="644" cy="683" rx="14" ry="11" fill="#7d0412"/><ellipse cx="645" cy="686" rx="12" ry="9" fill="#b80a1c"/><ellipse cx="601" cy="271" rx="21" ry="17" fill="#7d0412"/><ellipse cx="604" cy="274" rx="18" ry="13" fill="#b80a1c"/><ellipse cx="304" cy="267" rx="19" ry="15" fill="#7d0412"/><ellipse cx="307" cy="270" rx="16" ry="12" fill="#b80a1c"/><ellipse cx="700" cy="583" rx="11" ry="9" fill="#7d0412"/><ellipse cx="701" cy="585" rx="9" ry="7" fill="#b80a1c"/><ellipse cx="365" cy="210" rx="12" ry="10" fill="#7d0412"/><ellipse cx="366" cy="212" rx="10" ry="8" fill="#b80a1c"/><ellipse cx="219" cy="333" rx="12" ry="10" fill="#7d0412"/><ellipse cx="221" cy="335" rx="10" ry="7" fill="#b80a1c"/><ellipse cx="609" cy="120" rx="9" ry="8" fill="#7d0412"/><ellipse cx="610" cy="121" rx="8" ry="6" fill="#b80a1c"/><ellipse cx="190" cy="344" rx="26" ry="20" fill="#7d0412"/><ellipse cx="193" cy="348" rx="21" ry="16" fill="#b80a1c"/><ellipse cx="464" cy="222" rx="31" ry="25" fill="#7d0412"/><ellipse cx="468" cy="227" rx="26" ry="19" fill="#b80a1c"/><ellipse cx="734" cy="714" rx="24" ry="19" fill="#7d0412"/><ellipse cx="737" cy="718" rx="20" ry="15" fill="#b80a1c"/><ellipse cx="695" cy="775" rx="5" ry="4" fill="#7d0412"/><ellipse cx="695" cy="776" rx="4" ry="3" fill="#b80a1c"/><ellipse cx="296" cy="139" rx="16" ry="13" fill="#7d0412"/><ellipse cx="298" cy="142" rx="14" ry="10" fill="#b80a1c"/><ellipse cx="704" cy="297" rx="23" ry="18" fill="#7d0412"/><ellipse cx="707" cy="301" rx="19" ry="14" fill="#b80a1c"/><ellipse cx="199" cy="298" rx="15" ry="12" fill="#7d0412"/><ellipse cx="201" cy="300" rx="13" ry="9" fill="#b80a1c"/><ellipse cx="749" cy="108" rx="13" ry="10" fill="#7d0412"/><ellipse cx="750" cy="110" rx="11" ry="8" fill="#b80a1c"/><ellipse cx="389" cy="314" rx="26" ry="21" fill="#7d0412"/><ellipse cx="392" cy="318" rx="22" ry="16" fill="#b80a1c"/><ellipse cx="434" cy="801" rx="22" ry="17" fill="#7d0412"/><ellipse cx="436" cy="804" rx="18" ry="13" fill="#b80a1c"/><ellipse cx="826" cy="547" rx="9" ry="7" fill="#7d0412"/><ellipse cx="827" cy="548" rx="7" ry="5" fill="#b80a1c"/><ellipse cx="661" cy="645" rx="28" ry="22" fill="#7d0412"/><ellipse cx="664" cy="650" rx="23" ry="17" fill="#b80a1c"/><ellipse cx="685" cy="696" rx="15" ry="12" fill="#7d0412"/><ellipse cx="687" cy="698" rx="13" ry="10" fill="#b80a1c"/><ellipse cx="654" cy="339" rx="18" ry="15" fill="#7d0412"/><ellipse cx="656" cy="342" rx="15" ry="11" fill="#b80a1c"/><ellipse cx="74" cy="363" rx="20" ry="16" fill="#7d0412"/><ellipse cx="76" cy="367" rx="17" ry="13" fill="#b80a1c"/><ellipse cx="682" cy="290" rx="16" ry="13" fill="#7d0412"/><ellipse cx="684" cy="293" rx="13" ry="10" fill="#b80a1c"/><ellipse cx="217" cy="847" rx="23" ry="19" fill="#7d0412"/><ellipse cx="220" cy="851" rx="20" ry="14" fill="#b80a1c"/><ellipse cx="645" cy="703" rx="11" ry="9" fill="#7d0412"/><ellipse cx="647" cy="704" rx="10" ry="7" fill="#b80a1c"/><ellipse cx="535" cy="834" rx="19" ry="15" fill="#7d0412"/><ellipse cx="537" cy="837" rx="16" ry="12" fill="#b80a1c"/><ellipse cx="484" cy="701" rx="18" ry="14" fill="#7d0412"/><ellipse cx="486" cy="703" rx="15" ry="11" fill="#b80a1c"/><ellipse cx="256" cy="763" rx="27" ry="22" fill="#7d0412"/><ellipse cx="259" cy="767" rx="23" ry="17" fill="#b80a1c"/><ellipse cx="374" cy="179" rx="19" ry="15" fill="#7d0412"/><ellipse cx="377" cy="183" rx="16" ry="12" fill="#b80a1c"/><ellipse cx="404" cy="308" rx="31" ry="25" fill="#7d0412"/><ellipse cx="408" cy="313" rx="26" ry="20" fill="#b80a1c"/><ellipse cx="583" cy="63" rx="20" ry="16" fill="#7d0412"/><ellipse cx="586" cy="66" rx="17" ry="12" fill="#b80a1c"/><ellipse cx="257" cy="695" rx="7" ry="6" fill="#7d0412"/><ellipse cx="258" cy="696" rx="6" ry="4" fill="#b80a1c"/><ellipse cx="355" cy="338" rx="7" ry="6" fill="#7d0412"/><ellipse cx="356" cy="339" rx="6" ry="4" fill="#b80a1c"/><ellipse cx="563" cy="737" rx="15" ry="12" fill="#7d0412"/><ellipse cx="565" cy="740" rx="12" ry="9" fill="#b80a1c"/><ellipse cx="689" cy="565" rx="10" ry="8" fill="#7d0412"/><ellipse cx="690" cy="566" rx="8" ry="6" fill="#b80a1c"/><ellipse cx="743" cy="680" rx="5" ry="4" fill="#7d0412"/><ellipse cx="743" cy="680" rx="4" ry="3" fill="#b80a1c"/><ellipse cx="762" cy="236" rx="8" ry="6" fill="#7d0412"/><ellipse cx="763" cy="237" rx="6" ry="5" fill="#b80a1c"/><ellipse cx="496" cy="797" rx="14" ry="11" fill="#7d0412"/><ellipse cx="497" cy="800" rx="12" ry="9" fill="#b80a1c"/><ellipse cx="814" cy="805" rx="24" ry="20" fill="#7d0412"/><ellipse cx="817" cy="809" rx="20" ry="15" fill="#b80a1c"/><ellipse cx="172" cy="571" rx="6" ry="5" fill="#7d0412"/><ellipse cx="173" cy="572" rx="5" ry="4" fill="#b80a1c"/><ellipse cx="737" cy="677" rx="12" ry="9" fill="#7d0412"/><ellipse cx="738" cy="679" rx="10" ry="7" fill="#b80a1c"/><ellipse cx="617" cy="284" rx="6" ry="4" fill="#7d0412"/><ellipse cx="617" cy="285" rx="5" ry="3" fill="#b80a1c"/><ellipse cx="832" cy="394" rx="8" ry="6" fill="#7d0412"/><ellipse cx="832" cy="396" rx="7" ry="5" fill="#b80a1c"/><ellipse cx="300" cy="444" rx="21" ry="17" fill="#7d0412"/><ellipse cx="303" cy="448" rx="17" ry="13" fill="#b80a1c"/><ellipse cx="938" cy="440" rx="18" ry="14" fill="#7d0412"/><ellipse cx="940" cy="443" rx="15" ry="11" fill="#b80a1c"/><ellipse cx="479" cy="802" rx="9" ry="7" fill="#7d0412"/><ellipse cx="480" cy="803" rx="7" ry="6" fill="#b80a1c"/><ellipse cx="548" cy="154" rx="23" ry="19" fill="#7d0412"/><ellipse cx="551" cy="158" rx="19" ry="14" fill="#b80a1c"/><ellipse cx="374" cy="730" rx="27" ry="22" fill="#7d0412"/><ellipse cx="377" cy="735" rx="23" ry="17" fill="#b80a1c"/><ellipse cx="937" cy="458" rx="20" ry="16" fill="#7d0412"/><ellipse cx="939" cy="462" rx="17" ry="13" fill="#b80a1c"/><ellipse cx="669" cy="130" rx="9" ry="7" fill="#7d0412"/><ellipse cx="671" cy="131" rx="7" ry="6" fill="#b80a1c"/><ellipse cx="202" cy="467" rx="5" ry="4" fill="#7d0412"/><ellipse cx="203" cy="468" rx="5" ry="3" fill="#b80a1c"/><ellipse cx="774" cy="549" rx="12" ry="9" fill="#7d0412"/><ellipse cx="775" cy="550" rx="10" ry="7" fill="#b80a1c"/><ellipse cx="335" cy="62" rx="12" ry="10" fill="#7d0412"/><ellipse cx="336" cy="64" rx="10" ry="8" fill="#b80a1c"/><ellipse cx="327" cy="697" rx="11" ry="9" fill="#7d0412"/><ellipse cx="329" cy="699" rx="9" ry="7" fill="#b80a1c"/></g></svg></section>
+
+<section id="books" class="white"><div class="in">
+<h2 class="cat zh">中土世界</h2><svg id="land" viewBox="300 0 600 700" preserveAspectRatio="xMidYMax meet" role="img" aria-label="中土世界的场景，随选中的书变化"><defs><radialGradient id="glo" cx=".5" cy="1" r=".75"><stop class="gl" offset="0" stop-opacity=".75"/><stop class="gl" offset="1" stop-opacity="0"/></radialGradient><radialGradient id="halo"><stop offset=".3" stop-color="#ff5a00" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient><linearGradient id="bm2"><stop offset="0" stop-color="#ffb52e" stop-opacity=".62"/><stop offset=".8" stop-color="#ff5a00" stop-opacity="0"/></linearGradient></defs><path d="M-600 0H1800V700H-600Z" fill="url(#glo)"/><g id="far"></g><g class="m" data-b="0"><path d="M392 520L360 250L432 372L462 176L528 350L600 110L672 350L738 176L768 372L840 250L808 520Q600 566 392 520Z" fill="#2c3040" stroke="#8d97b3" stroke-width="5" stroke-linejoin="round"/><path d="M392 520L384 452Q600 500 816 452L808 520Q600 566 392 520Z" fill="#171a26" stroke="#8d97b3" stroke-width="5"/><path d="M600 110L628 210L600 350L572 210Z" fill="#454c63"/><g transform="translate(478 400) scale(0.85)"><g class="flame"><path d="M0-88L9-20L62-62L20-9L88 0L20 9L62 62L9 20L0 88L-9 20L-62 62L-20 9L-88 0L-20-9L-62-62L-9-20Z" fill="#fff" opacity=".5"/></g><path d="M0-30L26-10L16 26H-16L-26-10Z" fill="#fff"/><path d="M0-30L26-10L0 4L-26-10Z" fill="#cfe6ff"/><path d="M0 4L16 26H-16Z" fill="#9cc4f5"/></g><g transform="translate(600 372) scale(1.2)"><g class="flame"><path d="M0-88L9-20L62-62L20-9L88 0L20 9L62 62L9 20L0 88L-9 20L-62 62L-20 9L-88 0L-20-9L-62-62L-9-20Z" fill="#fff" opacity=".5"/></g><path d="M0-30L26-10L16 26H-16L-26-10Z" fill="#fff"/><path d="M0-30L26-10L0 4L-26-10Z" fill="#cfe6ff"/><path d="M0 4L16 26H-16Z" fill="#9cc4f5"/></g><g transform="translate(722 400) scale(0.85)"><g class="flame"><path d="M0-88L9-20L62-62L20-9L88 0L20 9L62 62L9 20L0 88L-9 20L-62 62L-20 9L-88 0L-20-9L-62-62L-9-20Z" fill="#fff" opacity=".5"/></g><path d="M0-30L26-10L16 26H-16L-26-10Z" fill="#fff"/><path d="M0-30L26-10L0 4L-26-10Z" fill="#cfe6ff"/><path d="M0 4L16 26H-16Z" fill="#9cc4f5"/></g></g><g class="m" data-b="1"><circle cx="600" cy="290" r="196" fill="#fff" opacity=".12"/><circle cx="600" cy="290" r="164" fill="#f4f7ff"/><g fill="#cdd9ec"><circle cx="540" cy="240" r="30"/><circle cx="668" cy="330" r="42"/><circle cx="560" cy="368" r="20"/><circle cx="650" cy="206" r="15"/></g><path transform="translate(560 300) scale(1.05)" d="M-60-8Q-28-40 0 0Q34-44 72-18Q36-14 14 14Q0 26-16 14Q-30-8-60-8Z" fill="#0a1522"/><path transform="translate(680 240) scale(0.7)" d="M-60-8Q-28-40 0 0Q34-44 72-18Q36-14 14 14Q0 26-16 14Q-30-8-60-8Z" fill="#0a1522"/></g><g class="m" data-b="2"><circle cx="600" cy="330" r="190" fill="#ff5a3c" opacity=".9"/><path d="M572 206H628V560L600 640L572 560Z" fill="#0b0b0b"/><path d="M600 206V620" stroke="#ff5a3c" stroke-width="4"/><path d="M572 206V560L600 640" fill="none" stroke="#e9d9d9" stroke-width="5"/><path d="M486 184Q600 214 714 184L706 214Q600 238 494 214Z" fill="#0b0b0b"/><path d="M588 90H612V190H588Z" fill="#0b0b0b"/><path d="M586 106H614M586 126H614M586 146H614M586 166H614" stroke="#b8a0a0" stroke-width="5"/><circle cx="600" cy="74" r="21" fill="#0b0b0b"/><circle cx="600" cy="74" r="9" fill="#d9041a"/></g><g class="m" data-b="3"><circle cx="600" cy="280" r="190" fill="#fff" opacity=".55"/><path d="M570 560V220H630V560Z" fill="#fff"/><path d="M608 560V220H630V560Z" fill="#c4d8e6"/><path d="M565 220L600 127L635 220Z" fill="#eef6fb"/><path d="M600 127L635 220H606Z" fill="#8fb2c8"/><path d="M596 244H604V266H596Z" fill="#24485c"/><path d="M498 560V310H542V560Z" fill="#fff"/><path d="M526 560V310H542V560Z" fill="#c4d8e6"/><path d="M493 310L520 242L547 310Z" fill="#eef6fb"/><path d="M520 242L547 310H524Z" fill="#8fb2c8"/><path d="M516 334H524V356H516Z" fill="#24485c"/><path d="M662 560V300H706V560Z" fill="#fff"/><path d="M690 560V300H706V560Z" fill="#c4d8e6"/><path d="M657 300L684 232L711 300Z" fill="#eef6fb"/><path d="M684 232L711 300H688Z" fill="#8fb2c8"/><path d="M680 324H688V346H680Z" fill="#24485c"/><path d="M434 560V380H470V560Z" fill="#fff"/><path d="M456 560V380H470V560Z" fill="#c4d8e6"/><path d="M429 380L452 324L475 380Z" fill="#eef6fb"/><path d="M452 324L475 380H456Z" fill="#8fb2c8"/><path d="M448 404H456V426H448Z" fill="#24485c"/><path d="M734 560V372H770V560Z" fill="#fff"/><path d="M756 560V372H770V560Z" fill="#c4d8e6"/><path d="M729 372L752 316L775 372Z" fill="#eef6fb"/><path d="M752 316L775 372H756Z" fill="#8fb2c8"/><path d="M748 396H756V418H748Z" fill="#24485c"/><path d="M390 640V452H420V436H444V452H470V436H494V452H520V436H544V452H570V436H630V452H656V436H680V452H706V436H730V452H756V436H780V452H810V640Z" fill="#fff"/><path d="M640 640V452H656V436H680V452H706V436H730V452H756V436H780V452H810V640Z" fill="#d5e5ef"/><path d="M572 640V520Q600 480 628 520V640Z" fill="#24485c"/><path d="M600 126V96L634 106L600 116" fill="#d9041a" stroke="#d9041a" stroke-width="4"/></g><g class="m" data-b="4"><path d="M600 96L608 128L640 136L608 144L600 176L592 144L560 136L592 128Z" fill="#fff"/><path d="M604 176V500" stroke="#e9d3a4" stroke-width="10"/><path d="M596 204Q440 330 470 470H596Z" fill="#fff"/><path d="M614 204Q770 320 752 470H614Z" fill="#cfe7ec"/><path d="M412 486Q600 530 790 480Q842 440 830 372Q880 420 850 500Q800 590 690 594H510Q430 574 412 486Z" fill="#e9d3a4"/><path d="M412 486Q600 530 790 480L776 520Q600 556 424 522Z" fill="#b08a4a"/><path d="M830 372Q838 344 866 352L892 362L862 372Z" fill="#fff"/><path d="M250 596Q300 556 350 596T450 596T550 596T650 596T750 596T850 596T950 596V700H250Z" fill="#17728c"/><path d="M200 630Q260 594 320 630T440 630T560 630T680 630T800 630T920 630T1040 630V740H200Z" fill="#0e5266"/></g><g class="m" data-b="5"><circle cx="850" cy="230" r="62" fill="#f07a2a"/><path d="M250 640Q330 300 600 286Q880 300 950 640Z" fill="#5d8f3e"/><path d="M600 286Q880 300 950 640H740Q760 380 600 286Z" fill="#456f2e"/><circle cx="600" cy="478" r="136" fill="#7a4a21"/><circle cx="600" cy="478" r="116" fill="#2e8a4a"/><path d="M560 368V588M600 362V594M640 368V588M520 394V562M680 394V562" stroke="#1d6133" stroke-width="5"/><circle cx="600" cy="478" r="13" fill="#ffd23c"/><circle cx="386" cy="520" r="34" fill="#7a4a21"/><circle cx="386" cy="520" r="24" fill="#ffe08a"/><path d="M386 496V544M362 520H410" stroke="#7a4a21" stroke-width="5"/><circle cx="814" cy="520" r="34" fill="#7a4a21"/><circle cx="814" cy="520" r="24" fill="#ffe08a"/><path d="M814 496V544M790 520H838" stroke="#7a4a21" stroke-width="5"/><path d="M700 300V244H732V318Z" fill="#7a4a21"/><path d="M716 236Q690 206 722 184Q748 160 722 132" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".85"/></g><g class="m on" data-b="6"><path id="beam" d="M0-10L1500-190V190L0 10Z" fill="url(#bm2)" transform="translate(600 196)"/>
+<g transform="translate(690 0)"><path d="M60 640L236 300L262 318L290 300L316 316L520 640Z" fill="#2a0b06"/><path d="M290 300L316 316L520 640H330Z" fill="#120403"/><path class="flame" style="transform-origin:276px 310px" d="M236 304Q250 220 276 170Q284 220 306 236Q300 270 318 308Z" fill="#ff7a00"/><path d="M262 316L250 372L276 420L254 500L282 560L268 640H300L306 560L280 498L298 420L274 370L284 312Z" fill="#ff4a12"/></g>
+<path d="M600 640H470L506 560L498 520L530 470L526 420L552 380L548 300L520 250L506 168L542 232L574 258H626L658 232L694 168L680 250L652 300L648 380L674 420L670 470L702 520L694 560L730 640Z" fill="#0b0504" stroke="#6e1a0c" stroke-width="4" stroke-linejoin="round"/><path d="M600 262V640H730L694 560L702 520L670 470L674 420L648 380L652 300L640 262Z" fill="#000" opacity=".6"/>
+<g fill="#ff7a00"><path d="M590 330H596V352H590ZM608 390H614V416H608ZM574 440H580V462H574ZM622 500H629V526H622ZM556 540H563V566H556ZM600 570H607V600H600Z"/></g>
+<g transform="translate(600 196)"><circle r="190" fill="url(#halo)"/><g id="lid" role="button" tabindex="0" aria-label="索隆之眼"><g class="flame"><path d="M-138 0Q-90-34-70-74Q-50-58-34-86Q-18-70 0-112Q18-70 34-86Q50-58 70-74Q90-34 138 0Q90 34 70 66Q50 52 34 78Q18 64 0 96Q-18 64-34 78Q-50 52-70 66Q-90 34-138 0Z" fill="#d92a04"/></g><path d="M-118 0Q0-94 118 0Q0 94-118 0Z" fill="#ff6a00"/><g id="iris"><ellipse rx="54" ry="44" fill="#ffc21a"/><ellipse rx="34" ry="40" fill="#fff0a0"/><path d="M0-46Q15 0 0 46Q-15 0 0-46Z" fill="#0b0504"/></g></g></g></g><g class="m" data-b="7"><g id="trees"></g></g><g id="near"></g><g class="m" data-b="1"><g transform="translate(330 560) scale(1)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(400 590) scale(0.8)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(462 556) scale(1.15)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(540 592) scale(0.9)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(618 566) scale(1.2)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(700 594) scale(0.85)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(770 560) scale(1.1)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(850 588) scale(0.9)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g><g transform="translate(920 560) scale(1)"><path d="M0 0Q-6 40 4 90" fill="none" stroke="#9fc3a0" stroke-width="5"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(0)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(72)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(144)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(216)" fill="#fff"/><ellipse rx="9" ry="22" cy="-20" transform="rotate(288)" fill="#fff"/><circle r="7" fill="#ffd76a"/></g></g></svg><div class="low"><div class="shelf" id="shelf"></div><div class="plank"></div></div></div></section>
+
+<section id="film" class="dark"><div class="in split"><div><h2 class="cat zh" style="font-size:clamp(54px,8vw,116px)">挽救计划</h2><p class="en" lang="en">Project<br>Hail Mary</p>
+<div class="row"><button id="grav" class="go" aria-pressed="false">启动人工重力</button></div><svg id="rocky" viewBox="0 0 430 330" role="button" tabindex="0" aria-label="Rocky，点一下打招呼"><path d="M30 -9L59 7.5V40.5L30 57L1 40.5V7.5ZM92 -9L121 7.5V40.5L92 57L63 40.5V7.5ZM154 -9L183 7.5V40.5L154 57L125 40.5V7.5ZM216 -9L245 7.5V40.5L216 57L187 40.5V7.5ZM278 -9L307 7.5V40.5L278 57L249 40.5V7.5ZM340 -9L369 7.5V40.5L340 57L311 40.5V7.5ZM402 -9L431 7.5V40.5L402 57L373 40.5V7.5ZM61 45L90 61.5V94.5L61 111L32 94.5V61.5ZM123 45L152 61.5V94.5L123 111L94 94.5V61.5ZM185 45L214 61.5V94.5L185 111L156 94.5V61.5ZM247 45L276 61.5V94.5L247 111L218 94.5V61.5ZM309 45L338 61.5V94.5L309 111L280 94.5V61.5ZM371 45L400 61.5V94.5L371 111L342 94.5V61.5ZM433 45L462 61.5V94.5L433 111L404 94.5V61.5ZM30 99L59 115.5V148.5L30 165L1 148.5V115.5ZM92 99L121 115.5V148.5L92 165L63 148.5V115.5ZM154 99L183 115.5V148.5L154 165L125 148.5V115.5ZM216 99L245 115.5V148.5L216 165L187 148.5V115.5ZM278 99L307 115.5V148.5L278 165L249 148.5V115.5ZM340 99L369 115.5V148.5L340 165L311 148.5V115.5ZM402 99L431 115.5V148.5L402 165L373 148.5V115.5ZM61 153L90 169.5V202.5L61 219L32 202.5V169.5ZM123 153L152 169.5V202.5L123 219L94 202.5V169.5ZM185 153L214 169.5V202.5L185 219L156 202.5V169.5ZM247 153L276 169.5V202.5L247 219L218 202.5V169.5ZM309 153L338 169.5V202.5L309 219L280 202.5V169.5ZM371 153L400 169.5V202.5L371 219L342 202.5V169.5ZM433 153L462 169.5V202.5L433 219L404 202.5V169.5ZM30 207L59 223.5V256.5L30 273L1 256.5V223.5ZM92 207L121 223.5V256.5L92 273L63 256.5V223.5ZM154 207L183 223.5V256.5L154 273L125 256.5V223.5ZM216 207L245 223.5V256.5L216 273L187 256.5V223.5ZM278 207L307 223.5V256.5L278 273L249 256.5V223.5ZM340 207L369 223.5V256.5L340 273L311 256.5V223.5ZM402 207L431 223.5V256.5L402 273L373 256.5V223.5ZM61 261L90 277.5V310.5L61 327L32 310.5V277.5ZM123 261L152 277.5V310.5L123 327L94 310.5V277.5ZM185 261L214 277.5V310.5L185 327L156 310.5V277.5ZM247 261L276 277.5V310.5L247 327L218 310.5V277.5ZM309 261L338 277.5V310.5L309 327L280 310.5V277.5ZM371 261L400 277.5V310.5L371 327L342 310.5V277.5ZM433 261L462 277.5V310.5L433 327L404 310.5V277.5Z" fill="none" stroke="#ffb000" stroke-width="2.5" opacity=".42"/>
+<path d="M217 209L203 232L197 272L209 280L222 278L233 243L234 214Z" fill="#76543a" stroke="#33221a" stroke-width="5" stroke-linejoin="round"/><path d="M232 217L231 242L220 276L209 271L217 239Z" fill="#8b6648" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M201 274L213 295L228 306L227 288L215 267Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M206 266L191 285L187 303L204 295L219 276Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M202 269L200 293L207 311L216 295L218 271Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M203 169L199 190L207 221L225 221L242 212L232 184L220 164Z" fill="#76543a" stroke="#33221a" stroke-width="5" stroke-linejoin="round"/><path d="M220 167L229 185L238 212L222 214L215 189Z" fill="#8b6648" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M59 115L39 171L28 262L37 275L51 267L72 185L78 119Z" fill="#76543a" stroke="#33221a" stroke-width="5" stroke-linejoin="round"/><path d="M75 127L69 184L49 264L40 255L54 181Z" fill="#8b6648" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M31 262L42 283L56 295L56 276L45 255Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M37 254L21 272L15 289L33 282L49 264Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M33 257L29 281L35 299L45 283L48 259Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M178 93L131 94L59 109L55 130L68 148L133 130L183 112Z" fill="#76543a" stroke="#33221a" stroke-width="5" stroke-linejoin="round"/><path d="M176 112L133 127L70 144L71 125L129 112Z" fill="#8b6648" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M351 160L353 205L375 269L388 274L398 263L388 201L370 156Z" fill="#76543a" stroke="#33221a" stroke-width="5" stroke-linejoin="round"/><path d="M370 162L385 202L395 262L384 259L370 206Z" fill="#8b6648" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M377 266L393 284L411 291L405 274L389 256Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M381 257L370 278L370 297L384 285L395 264Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M378 261L381 285L391 301L397 283L393 259Z" fill="#8b6648" stroke="#33221a" stroke-width="4" stroke-linejoin="round"/><path d="M245 116L286 147L355 185L372 171L373 149L307 119L254 99Z" fill="#76543a" stroke="#33221a" stroke-width="5" stroke-linejoin="round"/><path d="M260 103L306 121L369 152L356 165L299 135Z" fill="#8b6648" stroke="none" stroke-width="0" stroke-linejoin="round"/><g class="bd"><path d="M150 112L172 70L214 52L256 68L282 110L272 168L246 218L214 232L184 218L158 168Z" fill="#a87b55" stroke="#3d291c" stroke-width="7" stroke-linejoin="round"/><path d="M172 70L214 52L236 92L224 206L214 232L192 210L180 120Z" fill="#c99d72" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M256 68L282 110L272 168L246 218L224 206L252 130Z" fill="#85603f" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M214 54L208 88L218 118L206 152L214 186L210 226M208 88L184 100M218 118L240 126M206 152L186 160M214 186L236 192M252 84L262 118" fill="none" stroke="#5a3f2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M93 185L93 224L113 280L126 285L136 275L129 221L112 181Z" fill="#a87b55" stroke="#3d291c" stroke-width="5" stroke-linejoin="round"/><path d="M112 186L126 221L133 274L122 272L110 225Z" fill="#c99d72" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M115 277L129 297L146 306L142 287L128 268Z" fill="#c99d72" stroke="#3d291c" stroke-width="4" stroke-linejoin="round"/><path d="M119 268L107 289L104 307L120 297L133 277Z" fill="#c99d72" stroke="#3d291c" stroke-width="4" stroke-linejoin="round"/><path d="M116 272L117 296L125 313L133 296L132 272Z" fill="#c99d72" stroke="#3d291c" stroke-width="4" stroke-linejoin="round"/><path d="M164 106L130 131L88 178L98 197L118 204L154 158L179 119Z" fill="#a87b55" stroke="#3d291c" stroke-width="5" stroke-linejoin="round"/><path d="M174 122L152 156L116 200L106 185L140 146Z" fill="#c99d72" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M150 110L168 124" fill="none" stroke="#2f9e5c" stroke-width="6" stroke-linecap="round"/><path d="M118 152L138 168M110 162L130 178M102 172L122 188" fill="none" stroke="#f0dcc0" stroke-width="3" stroke-linecap="round" opacity=".8"/><g class="arm"><path d="M337 141L354 110L364 58L354 48L341 51L323 97L319 135Z" fill="#a87b55" stroke="#3d291c" stroke-width="5" stroke-linejoin="round"/><path d="M322 131L326 98L343 53L352 60L340 102Z" fill="#c99d72" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M361 57L353 34L339 21L338 40L346 62Z" fill="#c99d72" stroke="#3d291c" stroke-width="4" stroke-linejoin="round"/><path d="M354 65L372 49L379 31L362 37L344 53Z" fill="#c99d72" stroke="#3d291c" stroke-width="4" stroke-linejoin="round"/><path d="M359 62L365 39L361 20L349 35L343 58Z" fill="#c99d72" stroke="#3d291c" stroke-width="4" stroke-linejoin="round"/><path d="M330 96L350 102M333 84L353 90" fill="none" stroke="#f0dcc0" stroke-width="3" stroke-linecap="round" opacity=".8"/></g><path d="M256 119L282 137L326 151L337 134L337 114L295 104L262 101Z" fill="#a87b55" stroke="#3d291c" stroke-width="5" stroke-linejoin="round"/><path d="M265 103L294 107L334 117L326 133L290 122Z" fill="#c99d72" stroke="none" stroke-width="0" stroke-linejoin="round"/><path d="M268 98L262 122" fill="none" stroke="#2f9e5c" stroke-width="6" stroke-linecap="round"/></svg></div>
+<svg id="space" viewBox="0 0 700 600" role="img" aria-label="圣母号飞船，点击后分成两段旋转">
+<g fill="#fff"><circle cx="60" cy="90" r="2.5"/><circle cx="160" cy="40" r="2"/><circle cx="610" cy="200" r="3"/><circle cx="520" cy="60" r="2"/><circle cx="90" cy="420" r="2"/><circle cx="420" cy="120" r="1.8"/><circle cx="250" cy="150" r="2.4"/><circle cx="660" cy="380" r="2"/><circle cx="300" cy="510" r="2"/></g>
+<path d="M-20 640C120 420 380 560 560 90" fill="none" stroke="#d9041a" stroke-width="34" opacity=".28"/><path d="M-20 640C120 420 380 560 560 90" fill="none" stroke="#d9041a" stroke-width="9"/>
+<circle cx="590" cy="60" r="104" fill="#fff"/><path d="M590-44A104 104 0 0 1 590 164A150 150 0 0 0 590-44Z" fill="#bbb"/>
+<circle cx="20" cy="620" r="150" fill="#d9041a"/><path d="M-60 560Q40 540 150 590M-40 620Q60 600 168 640" stroke="#8c0010" stroke-width="14" fill="none"/>
+<g id="ship"><g id="rope" stroke="#fff" stroke-width="3"><path d="M230 284H470M230 300H470M230 316H470"/></g>
+<g id="eng"><path d="M196 262H338V338H196Z" fill="#e8e8e8"/><path d="M196 300H338V338H196Z" fill="#9c9c9c"/><path d="M232 262H246V338H232ZM284 262H298V338H284Z" fill="#0b0b0b"/><path d="M196 262L172 244V356L196 338Z" fill="#d9041a"/><path d="M206 262L188 222H250L262 262ZM206 338L188 378H250L262 338Z" fill="#fff"/><path d="M206 338L188 378H250L262 338Z" fill="#b5b5b5"/></g>
+<g id="crew"><path d="M338 268H420C462 270 498 284 518 300C498 316 462 330 420 332H338Z" fill="#fff"/><path d="M338 300H518C498 316 462 330 420 332H338Z" fill="#b5b5b5"/><path d="M356 268H372V332H356Z" fill="#d9041a"/><circle cx="446" cy="293" r="9"/><circle cx="412" cy="293" r="9"/></g></g></svg></div></section>
+
+<section id="anime" class="white"><div class="in"><h2 class="cat zh">变形金刚</h2>
+<div class="bots"><svg id="bot" class="bot on" viewBox="0 0 600 620" role="img" aria-label="擎天柱，点击变形"><ellipse cx="300" cy="600" rx="200" ry="12" fill="#0006"/><g id="botall" class="all">
+<g class="hd"><path d="M258 62L246 26H258L268 52ZM342 62L354 26H342L332 52Z" fill="#0b0b0b"/><path d="M262 48Q300 20 338 48V112H262Z" fill="#0b0b0b"/><path d="M292 24H308V66H292Z" fill="#d9041a"/><path d="M272 68H328V80H272Z" fill="#fff"/><path d="M274 86H326V116H274Z" fill="#d4d4d4"/><path d="M300 86V116" stroke="#0b0b0b" stroke-width="3"/></g>
+<g class="lg"><path d="M212 330H290V420H212ZM310 330H388V420H310Z" fill="#d4d4d4"/><path d="M204 412H290V560H204ZM310 412H396V560H310Z" fill="#0b0b0b"/><path d="M224 430H270V476H224ZM330 430H376V476H330Z" fill="#fff"/><path d="M192 556H292V594H180ZM308 556H408L420 594H308Z" fill="#d9041a"/></g>
+<g class="al"><path d="M96 138H176V226H96Z" fill="#d9041a"/><path d="M110 226H162V272H110Z" fill="#d4d4d4"/><path d="M98 266H172V362H98Z" fill="#d9041a"/><path d="M98 330H172V342H98Z" fill="#8c0010"/><path d="M108 362H162V400H108Z" fill="#0b0b0b"/></g>
+<g class="ar"><path d="M424 138H504V226H424Z" fill="#d9041a"/><path d="M438 226H490V272H438Z" fill="#d4d4d4"/><path d="M428 266H502V362H428Z" fill="#d9041a"/><path d="M428 330H502V342H428Z" fill="#8c0010"/><path d="M438 362H492V400H438Z" fill="#0b0b0b"/></g>
+<g class="wh"><path d="M162 348H206V446H162ZM394 348H438V446H394Z" fill="#222"/><path d="M162 366H206M162 384H206M162 402H206M162 420H206M394 366H438M394 384H438M394 402H438M394 420H438" stroke="#777" stroke-width="4"/></g>
+<path d="M160 60H174V150H160ZM426 60H440V150H426Z" fill="#bbb"/><path d="M160 60H166V150H160ZM426 60H432V150H426Z" fill="#eee"/>
+<path d="M176 122Q300 100 424 122V262H176Z" fill="#d9041a"/><path d="M194 140L292 134V218H194ZM308 134L406 140V218H308Z" fill="#0b0b0b"/><path d="M194 140L240 137L206 218H194ZM308 134L352 137L320 218H308Z" fill="#fff" opacity=".8"/>
+<path d="M188 236H216V250H188ZM384 236H412V250H384Z" fill="#fff"/>
+<path d="M196 262H404V334H196Z" fill="#8c0010"/><path d="M236 254H364V340H236Z" fill="#e4e4e4"/><path d="M248 264V332M264 264V332M280 264V332M296 264V332M312 264V332M328 264V332M344 264V332" stroke="#0b0b0b" stroke-width="6"/><circle cx="214" cy="298" r="13" fill="#fff"/><circle cx="386" cy="298" r="13" fill="#fff"/><path d="M170 334H430V360H170Z" fill="#d4d4d4"/><path d="M170 348H430V360H170Z" fill="#999"/></g></svg>
+<svg id="meg" class="bot on" viewBox="0 0 600 620" role="img" aria-label="威震天，点击变形"><ellipse cx="300" cy="600" rx="200" ry="12" fill="#0006"/><g class="all">
+<g class="tr"><path d="M98 62H174V236H98ZM426 62H502V236H426Z" fill="#222"/><path d="M98 84H174M98 106H174M98 128H174M98 150H174M98 172H174M98 194H174M98 216H174M426 84H502M426 106H502M426 128H502M426 150H502M426 172H502M426 194H502M426 216H502" stroke="#777" stroke-width="6"/></g>
+<g class="hd"><path d="M264 34Q300 16 336 34L350 112H250Z" fill="#c9c9c9"/><path d="M300 25Q320 25 336 34L350 112H300Z" fill="#8f8f8f"/><path d="M274 62H326V116H274Z" fill="#ececec"/><path d="M270 58L300 70L330 58V72L300 82L270 72Z" fill="#0b0b0b"/><path d="M279 79L295 85V91L279 88ZM321 79L305 85V91L321 88Z" fill="#e2061d"/><path d="M288 102H312" stroke="#0b0b0b" stroke-width="4"/></g>
+<g class="lg"><path d="M218 340H288V430H218ZM312 340H382V430H312Z" fill="#777"/><path d="M204 420H292V560H204ZM308 420H396V560H308Z" fill="#c9c9c9"/><path d="M250 420H292V560H250ZM354 420H396V560H354Z" fill="#8f8f8f"/><path d="M204 452H292V466H204ZM308 452H396V466H308Z" fill="#d9041a"/><path d="M190 556H292V594H182ZM308 556H410L418 594H308Z" fill="#0b0b0b"/></g>
+<g class="al"><path d="M100 132H180V226H100Z" fill="#c9c9c9"/><path d="M112 226H164V272H112Z" fill="#555"/><path d="M100 264H174V360H100Z" fill="#8f8f8f"/><path d="M110 360H164V398H110Z" fill="#0b0b0b"/></g>
+<g class="ar"><path d="M420 132H500V226H420Z" fill="#8f8f8f"/><path d="M436 226H488V272H436Z" fill="#555"/><path d="M426 264H500V360H426Z" fill="#c9c9c9"/><path d="M436 360H490V398H436Z" fill="#0b0b0b"/></g>
+<path d="M176 122L300 106L424 122L404 262H196Z" fill="#c9c9c9"/><path d="M300 106L424 122L404 262H300Z" fill="#8f8f8f"/><path d="M206 142L286 134V196L216 200ZM314 134L394 142L384 200L314 196Z" fill="#0b0b0b"/><path d="M216 214H282V224H217ZM318 214H384L383 224H318Z" fill="#d9041a"/>
+<path d="M214 258H386V336H214Z" fill="#555"/><path d="M226 274H374M226 292H374M226 310H374" stroke="#0b0b0b" stroke-width="7"/><path d="M182 332H418V362H182Z" fill="#c9c9c9"/><path d="M182 348H418V362H182Z" fill="#777"/>
+<g class="gun"><circle cx="470" cy="300" r="44" fill="#0b0b0b"/><circle cx="470" cy="300" r="33" fill="#3a3a3a"/><circle cx="470" cy="300" r="19" fill="#e2061d"/><circle cx="470" cy="300" r="9" fill="#fff"/></g></g></svg></div>
+<div class="vs"><p class="cat" aria-label="OPM"><i>O</i><i>P</i><i>M</i></p><button id="tf" class="go" aria-pressed="false">变形</button></div></div><div class="bee"><div><h2 class="cat zh" style="color:#0b0b0b">大黄蜂</h2><button id="beb" aria-pressed="false">变形</button></div>
+<svg id="beebot" class="bot on" viewBox="0 0 600 620" role="img" aria-label="大黄蜂，点击变形"><ellipse cx="300" cy="600" rx="200" ry="12" fill="#333"/><g class="all">
+<g class="wl"><path d="M182 150L70 34L44 60L62 176L170 230Z" fill="#ffc400"/><path d="M152 148L80 72L66 84L78 160L150 192Z" fill="#2d2d2d"/><path d="M182 150L70 34L44 60" fill="none" stroke="#fff3" stroke-width="5"/></g><g class="wr"><path d="M418 150L530 34L556 60L538 176L430 230Z" fill="#ffc400"/><path d="M448 148L520 72L534 84L522 160L450 192Z" fill="#2d2d2d"/></g>
+<g class="hd"><path d="M256 60L236 20L272 40ZM344 60L364 20L328 40Z" fill="#ffc400"/><path d="M252 74Q254 26 300 24Q346 26 348 74L340 116H260Z" fill="#ffc400"/><path d="M290 25H310V62H290Z" fill="#161616"/><path d="M264 66H336L330 112H270Z" fill="#8c8c8c"/><path d="M268 70H332L328 92H272Z" fill="#161616"/><circle cx="284" cy="81" r="8" fill="#5cd3ff"/><circle cx="316" cy="81" r="8" fill="#5cd3ff"/><path d="M286 102H314" stroke="#161616" stroke-width="4"/></g>
+<g class="lg"><path d="M220 330H286V420H220ZM314 330H380V420H314Z" fill="#777"/><path d="M206 412H290V560H206ZM310 412H394V560H310Z" fill="#ffc400"/><path d="M236 412H260V560H236ZM340 412H364V560H340Z" fill="#161616"/><path d="M194 552H292V594H182ZM308 552H406L418 594H308Z" fill="#555"/></g>
+<g class="al"><path d="M96 138Q136 112 176 138V222H96Z" fill="#ffc400"/><path d="M110 222H162V270H110Z" fill="#777"/><path d="M100 264H172V356H100Z" fill="#ffc400"/><path d="M100 300H172V316H100Z" fill="#161616"/><path d="M110 356H162V394H110Z" fill="#555"/></g><g class="ar"><path d="M424 138Q464 112 504 138V222H424Z" fill="#ffc400"/><path d="M438 222H490V270H438Z" fill="#777"/><path d="M428 264H500V356H428Z" fill="#ffc400"/><path d="M428 300H500V316H428Z" fill="#161616"/><path d="M438 356H490V394H438Z" fill="#555"/></g>
+<g class="wh"><path d="M160 348H208V446H160ZM392 348H440V446H392Z" fill="#2b2b2b"/><path d="M160 366H208M160 384H208M160 402H208M160 420H208M392 366H440M392 384H440M392 402H440M392 420H440" stroke="#777" stroke-width="4"/></g>
+<path d="M214 256H386V340H214Z" fill="#4a4a4a"/><path d="M226 276H374M226 296H374M226 316H374" stroke="#161616" stroke-width="7"/><path d="M186 334H414V360H186Z" fill="#161616"/>
+<g class="cab"><path d="M190 140L222 26Q300 10 378 26L410 140Z" fill="#ffc400"/><path d="M212 134L238 44Q300 32 362 44L388 134Z" fill="#202a30"/><path d="M238 44L272 38L240 134H212Z" fill="#fff" opacity=".28"/></g>
+<g class="bp"><path d="M192 256H408V340H192Z" fill="#ffc400"/><path d="M222 270H378V306H222Z" fill="#161616"/><path d="M192 318H408V342H192Z" fill="#c9c9c9"/></g>
+<path d="M172 126Q300 92 428 126L414 262H186Z" fill="#ffc400"/><path d="M428 126L414 262H360L372 112Z" fill="#d99a00"/><path d="M252 108L284 104L280 262H240ZM316 104L348 108L360 262H320Z" fill="#161616"/><circle cx="212" cy="226" r="23" fill="#161616"/><circle cx="212" cy="226" r="17" fill="#fff"/><circle cx="388" cy="226" r="23" fill="#161616"/><circle cx="388" cy="226" r="17" fill="#fff"/></g></svg></div></section>
+
+<footer><svg class="sign" viewBox="0 0 1240 300" aria-hidden="true"><text x="620" y="205" text-anchor="middle">Gilcaran Helluin</text></svg><div><a href="https://weibo.com/n/Gilcaran_Helluin" target="_blank" rel="noopener">微博 @Gilcaran_Helluin</a><a href="#hero">回到顶部</a></div>
+<details><summary>照片来源</summary><p><a href="https://commons.wikimedia.org/wiki/File:Ivar_Stenberg_San_Jose_Sharks_Practice_2_Oct_2026_04.jpg">斯滕贝里</a>，Jesse Kornblum，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p>斯滕贝里的照片来自 Wikimedia Commons，有裁切。陈雨菲的照片来自 @BWF世界羽联，有裁切。其余照片的版权属于各自的拍摄者。</p></details></footer>
+
+<button id="fin" aria-label="鲨鱼背鳍，点一下它会跳出来"><svg viewBox="0 0 92 64" aria-hidden="true"><path d="M8 66Q20 14 74 3Q62 34 82 66Z" fill="#0b0b0b" stroke="#fff" stroke-width="4"/></svg></button>
+<svg id="jump" viewBox="0 -10 620 340" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><path d="M96 158L14 40Q92 74 150 130ZM92 172Q58 214 22 262Q104 236 146 192Z" fill="#0b0b0b"/><path d="M252 88Q272 24 356 0Q340 46 372 88Z" fill="#0b0b0b"/><path d="M84 164C170 92 300 62 424 84C500 98 566 128 606 160C590 176 560 182 524 182L436 190L500 236C420 262 300 262 210 226C150 204 110 186 84 164Z" fill="#0b0b0b"/>
+<path d="M150 196C250 226 330 216 436 190L500 236C420 262 300 262 210 226C188 218 168 208 150 196Z" fill="#fff"/><path d="M436 190L596 170L500 236Z" fill="#d9041a"/><path d="M462 187L472 208L484 184L496 206L508 182L520 203L532 180L543 198L554 177L563 190L574 173L524 182Z" fill="#fff"/><path d="M462 209L474 192L482 223L494 206L500 236Z" fill="#fff"/>
+<path d="M316 214C300 270 262 306 210 322C220 284 226 252 238 226Z" fill="#0b0b0b"/><path d="M362 130Q350 164 364 200M384 128Q372 162 386 198M406 128Q394 160 408 194" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M482 128L530 142Q508 158 486 146Z" fill="#fff"/><circle cx="507" cy="144" r="6" fill="#0b0b0b"/><path d="M474 118L536 138" stroke="#0b0b0b" stroke-width="8" stroke-linecap="round"/></g></svg>
+
+<script>
+{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// run a frame loop only while its element is on screen
+const loop=(el,fn)=>{let on=false,last=0;const f=t=>{if(!on)return;fn(t,Math.min(.033,(t-last)/1000||0));last=t;requestAnimationFrame(f)};
+ const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}on=v});io.observe(el)};
+
+/* hero */
+const hero=$('#hero'),A=$('.layer'),B=A.cloneNode(true);
+B.classList.add('b');B.setAttribute('aria-hidden','true');hero.append(B);B.querySelector('#rp').id='rp2';B.querySelector('textPath').setAttribute('href','#rp2');
+const topo=()=>{const w=hero.clientWidth,h=hero.clientHeight,s=16,f=(x,y)=>Math.sin(x*.0052+1)+Math.sin(y*.0068+x*.002)+Math.sin((x-y)*.0041+2)+.5*Math.sin(x*.011+y*.009);let d='';
+ for(let y=0;y<h;y+=s)for(let x=0;x<w;x+=s){const a=f(x,y),b=f(x+s,y),c=f(x+s,y+s),e=f(x,y+s);
+  for(let l=-2.4;l<3;l+=.6){const p=[],t=(m,n)=>(l-m)/(n-m);
+   if(a<l!=b<l)p.push([x+s*t(a,b),y]);if(b<l!=c<l)p.push([x+s,y+s*t(b,c)]);if(e<l!=c<l)p.push([x+s*t(e,c),y+s]);if(a<l!=e<l)p.push([x,y+s*t(a,e)]);
+   for(let i=0;i+1<p.length;i+=2)d+=`M${p[i].map(v=>v.toFixed(1))}L${p[i+1].map(v=>v.toFixed(1))}`}}
+ document.querySelectorAll('.topo path').forEach(p=>p.setAttribute('d',d))};
+topo();let tw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=tw){tw=innerWidth;topo()}});
+const trail=Array.from({length:18},()=>({x:hero.clientWidth*.6,y:hero.clientHeight*.4}));let grow=1,gs=1,mouse=null,idle=0,turns=0,tilt=0;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top};idle=performance.now()});
+hero.addEventListener('click',()=>{turns++;document.querySelectorAll('.spin').forEach(g=>g.style.transform=`rotate(${turns*180}deg)`);document.querySelectorAll('.layer').forEach(l=>{l.classList.remove('boom');void l.offsetWidth;l.classList.add('boom')})});
+const blob=t=>{const w=hero.clientWidth,h=hero.clientHeight,R=Math.min(w,h)*.23*(gs+=(grow-gs)*.09);
+ const g=mouse&&t-idle<2500?mouse:{x:w*(.5+.2*Math.sin(t*.0007+.6)),y:h*(.42+.17*Math.sin(t*.0011+1))};
+ let p=g,d='';trail.forEach((c,i)=>{const k=i?.42:.16;c.x+=(p.x-c.x)*k;c.y+=(p.y-c.y)*k;p=c;
+  const r=R*(1-i/22)*(1+.06*Math.sin(t*.004+i)),x=c.x.toFixed(1),y=c.y.toFixed(1),q=r.toFixed(1);d+=`M${c.x-r} ${y}a${q} ${q} 0 1 1 ${2*q} 0a${q} ${q} 0 1 1 ${-2*q} 0Z`});
+ B.style.clipPath=`path("${d}")`;
+ if(!calm){tilt+=((mouse?(g.x/w-.5)*44:Math.sin(t*.0006)*6)-tilt)*.07;document.querySelectorAll('.aim').forEach(a=>a.setAttribute('transform',`rotate(${tilt.toFixed(2)})`))}};
+if(calm){blob(900);for(let i=0;i<60;i++)blob(900);hero.addEventListener('pointermove',()=>{for(let i=0;i<12;i++)blob(performance.now())})}else loop(hero,blob);
+
+/* signature */
+const sign=$('#sig'),st=sign.querySelector('text');
+const onScroll=()=>{const r=sign.getBoundingClientRect(),p=clamp((innerHeight*.95-r.top)/(innerHeight*.6),0,1);
+ st.style.strokeDashoffset=calm?0:900*(1-p);st.style.fillOpacity=calm?1:clamp(p*3-2,0,1)};
+sign.onclick=()=>{if(!calm)st.animate([{strokeDashoffset:900,fillOpacity:0},{strokeDashoffset:0,fillOpacity:0,offset:.8},{strokeDashoffset:0,fillOpacity:1}],{duration:2200,easing:'ease-in-out'})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const local=(svg,e)=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+
+/* shark and cup: it bites where you click */
+const cup=$('#cup'),frame=()=>cup.setAttribute('viewBox',innerWidth<760?'268 0 640 740':'0 0 1200 760');frame();addEventListener('resize',frame);const shk=$('#shk'),SX=720,SY=24,SC=.93;let bn=0,busy=false,pos={x:130,y:250,r:0};
+const place=()=>shk.setAttribute('transform',`translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)}) rotate(${pos.r.toFixed(1)} 560 180) scale(.86)`);place();
+const bite=(x,y)=>{if(busy)return;busy=true;const tx=x-470,ty=y-158,s={...pos},tilt=(y-380)*.035,cx=(x-SX)/SC,cy=(y-SY)/SC,t0=performance.now(),D=calm?1:300;let done=false;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=k*k;
+  if(!done){pos={x:s.x+(tx-s.x)*e,y:s.y+(ty-s.y)*e,r:s.r+(tilt-s.r)*e};if(k==1){done=true;s.t=t;bn++;
+    const g=[[0,0,50],[-30,-34,24],[-46,2,22],[-28,38,24],[34,-30,22],[46,6,24],[24,40,23]].map(([a,b,r])=>[cx+a+Math.random()*8-4,cy+b+Math.random()*8-4,r]);
+    $('#bites').insertAdjacentHTML('beforeend',g.map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}"/>`).join(''));
+    if(!calm)$('#cupg').animate([{translate:'14px 0',rotate:'2deg'},{translate:'-7px 0',rotate:'-1deg'},{translate:'0 0'}],{duration:320})}}
+  else{const q=Math.min(1,(t-s.t)/(calm?1:480)),o=1-(1-q)**3;pos={x:tx+(130-tx)*o,y:ty+(250-ty)*o,r:tilt*(1-o)};if(q==1){busy=false;place();return}}
+  place();requestAnimationFrame(step)};requestAnimationFrame(step)};
+cup.addEventListener('click',e=>{const p=local(cup,e);bite(clamp(p.x,SX-150,SX+150),clamp(p.y,60,700))});
+cup.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();bite(SX-130+Math.random()*260,80+Math.random()*600)}});
+$('#newcup').onclick=()=>{$('#bites').innerHTML='';if(!calm)$('#cupg').animate([{translate:'0 -700px'},{translate:'0 0',offset:.7},{translate:'0 -26px',offset:.82},{translate:'0 0'}],{duration:800,easing:'ease-in'})};
+$('#bites').innerHTML='<circle cx="-142" cy="352" r="34"/><circle cx="-150" cy="396" r="30"/><circle cx="-112" cy="374" r="26"/>';
+if(!calm)loop(cup,t=>{if(!busy)$('#shb').setAttribute('transform',`translate(${Math.sin(t*.0011)*10} ${Math.sin(t*.0017)*13}) rotate(${Math.sin(t*.0014)*2.4} 300 160)`)});
+
+/* the star is the menu: eight rays, eight worlds */
+const tint=['#c4001a','#006d75','#0f7f4b','#1f4f86','#a3000f','#b23a08','#8f5200','#4b2187'];
+const lit=(i,on)=>{grow=on?1.75:1;[['--bg',tint[i]],['--ring','#fff'],['--ringt','#fff'],['--hot','#fff'],['--line','#ffffff40']].forEach(([k,c])=>on?B.style.setProperty(k,c):B.style.removeProperty(k));document.querySelectorAll(`.layer [data-r="${i}"]`).forEach(e=>e.classList.toggle('lit',on))};
+A.querySelectorAll('.sky a').forEach(a=>{const i=a.dataset.r;a.onpointerenter=a.onfocus=()=>lit(i,true);a.onpointerleave=a.onblur=()=>lit(i,false);a.addEventListener('click',e=>e.stopPropagation())});
+B.querySelectorAll('.sky a').forEach(a=>a.tabIndex=-1);
+const homeA=$('#home'),hp=[...homeA.querySelectorAll('path')],worlds=[...A.querySelectorAll('.sky a')].map(a=>[$(a.getAttribute('href')),a.innerHTML.replace('<br>',' ')]);let ha=0;
+const fin=$('#fin'),nav=()=>{const y=innerHeight*.4;homeA.classList.toggle('hid',hero.getBoundingClientRect().bottom>80);
+ const i=worlds.findIndex(([s])=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});hp.forEach((p,j)=>p.classList.toggle('me',i==j));homeA.style.background=i<0?'':tint[i];homeA.lastChild.textContent=i<0?'':worlds[i][1];homeA.lastChild.hidden=i<0;
+ if(i>=0){let d=((-45*i-ha)%360+540)%360-180;ha+=d}homeA.firstChild.style.transform=`rotate(${ha}deg)`;
+ const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);fin.style.transform=`translateX(${p*(document.documentElement.clientWidth-fin.offsetWidth)}px)`};
+addEventListener('scroll',nav,{passive:true});addEventListener('resize',nav);nav();
+let jumping=false;fin.onclick=()=>{if(jumping||calm)return;jumping=true;const j=$('#jump'),f=fin.getBoundingClientRect().left,W=j.clientWidth,dir=f>innerWidth/2?-1:1,x0=dir>0?-W*.2:innerWidth-W*.8,sx=`scaleX(${dir})`,X=k=>x0+dir*k*innerWidth*.34,U=-Math.min(innerHeight*.72,620);
+ j.style.visibility='visible';fin.style.opacity=0;
+ j.animate([{transform:`translate(${X(0)}px,0) ${sx} rotate(-58deg)`},{transform:`translate(${X(1)}px,${U}px) ${sx} rotate(0deg)`,easing:'ease-in'},{transform:`translate(${X(2)}px,0) ${sx} rotate(58deg)`}],{duration:1500,easing:'ease-out'}).onfinish=()=>{j.style.visibility='hidden';fin.style.opacity=1;jumping=false}};
+
+/* F1 start lights */
+{const c=$('#car'),b=c.cloneNode(true);b.id='car2';b.classList.add('back');b.innerHTML=b.innerHTML.replaceAll('#d9041a','#2b4fc4').replaceAll('#8f0010','#121f45');c.before(b)}
+const lamps=[...$('#lights').children],ms=$('#ms'),car=$('#car');let state='idle',timers=[],t0=0,f1b=store.get('ka-f1');
+const rec=()=>{$('#rec').textContent=f1b?`你的最快纪录 ${f1b} 毫秒`:''};rec();
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+const press=()=>{
+ if(state=='wait'){stop();state='idle';ms.textContent='抢跑了';$('#rec').textContent='灯还没灭，再点一次重来';return}
+ if(state=='go'){const r=Math.max(1,Math.round(performance.now()-t0));state='idle';ms.innerHTML=r+'<small>毫秒</small>';if(!f1b||r<f1b){f1b=r;store.set('ka-f1',r)}rec();
+  if(!calm)[car,$('#car2')].forEach(c=>c.animate([{transform:'none'},{transform:'translateX(130vw)',offset:.5,easing:'step-end'},{transform:'translateX(-130vw)',offset:.51,easing:'cubic-bezier(.1,.7,.2,1)'},{transform:'none'}],{duration:1500+r+Math.random()*420,easing:'cubic-bezier(.6,0,.9,.6)'}));return}
+ state='wait';ms.textContent='等灯灭';$('#rec').textContent='';lamps.forEach(l=>l.className='');
+ lamps.forEach((l,i)=>timers.push(setTimeout(()=>l.className='on',600*(i+1))));
+ timers.push(setTimeout(()=>{lamps.forEach(l=>l.className='');state='go';t0=performance.now();ms.textContent='走！'},3000+700+Math.random()*2300))};
+$('#pad').addEventListener('pointerdown',e=>{if(e.button==0)press()});
+$('#pad').addEventListener('click',e=>{if(e.detail==0&&!e.pointerType)press()});
+$('#pad').addEventListener('keydown',e=>{if(e.repeat)e.preventDefault();else if(e.key==' '||e.key=='Enter'){e.preventDefault();press()}});
+addEventListener('keydown',e=>{if(e.key==' '&&state!='idle'&&document.activeElement!=$('#pad')){e.preventDefault();press()}});
+
+/* NHL shootout */
+const ice=$('#ice'),gl=$('#goalie'),puck=$('#puck');const GS=1.15;let gx=320,gy=0,shot=null,goals=0,shots=0,log=[],nb=store.get('ka-nhl');
+const board=()=>{$('#goals').textContent=goals;$('#shots').textContent=shots;$('#dots').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<shots?log[i]?'y':'n':''}"></i>`).join('');$('#nb').textContent=nb==null?'':`最好成绩 ${nb} 个`;$('#aims').querySelectorAll('button').forEach(b=>b.disabled=shots>9)};
+const put=(x,y,s)=>puck.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
+const shoot=(x,y)=>{if(shot||shots>9)return;shot={x,y,t:0,from:gx,done:0,read:Math.random()<.5,shut:Math.random()<.5};$('#say').textContent='出手'};
+ice.addEventListener('click',e=>{const p=local(ice,e);if(p.y<400)shoot(p.x,p.y)});
+const blocks=(dx,dy)=>(Math.abs(dx)<56&&dy<0&&dy>-160&&!(Math.abs(dx)<12&&dy>-78&&!shot.shut))||(Math.abs(dx)<26&&dy<=-150&&dy>-200)||(dx<-50&&dx>-104&&dy<-74&&dy>-136)||(dx>50&&dx<100&&dy<-70&&dy>-136);
+loop(ice,(t,dt)=>{if(!shot||shot.done)gy+=(0-gy)*Math.min(1,dt*7);if(!shot)gx+=(320+Math.sin(t*.0016)*(calm?20:75)-gx)*Math.min(1,dt*6);
+ else{const s=shot;s.t+=dt;if(!s.done){if(s.shut&&s.t>.16)$('#plug').setAttribute('visibility','visible');const sp=s.read?390:250;if(s.t>(s.read?.04:.14)){gx+=clamp(clamp(s.x,205,435)-gx,-dt*sp,dt*sp);if(s.y<200)gy=Math.min(74,gy+dt*260)}const k=Math.min(1,s.t/.46);put(320+(s.x-320)*k,452+(s.y-452)*k-Math.sin(k*Math.PI)*18,1-.55*k);
+   if(k==1){s.done=s.t;shots++;const inside=s.x>119&&s.x<521&&s.y>74&&s.y<330,sv=blocks((s.x-gx)/GS,(s.y-330+gy)/GS);log.push(inside&&!sv);if(inside&&!sv){goals++;s.r='goal'}else s.r=sv?'save':'miss';
+    $('#say').textContent=s.r=='goal'?(Math.abs(s.x-gx)<14?'穿五洞，进了！':'进了！'):s.r=='save'?'被扑出来了':'打偏了';if(shots==10){if(nb==null||goals>nb){nb=goals;store.set('ka-nhl',nb)}$('#say').textContent=`十射 ${goals} 进，`+(goals>7?'守门员想回家':goals>4?'手感不错':'守门员赢了')}board();
+    if(s.r=='goal'&&!calm)ice.animate([{background:'#d9041a',transform:'scale(1.015)'},{transform:'none'}],420)}}
+  else{const d=s.t-s.done;if(s.r=='save')put(s.x+(s.x<gx?-1:1)*d*260,s.y+d*d*500+d*60,.45+d*.4);else if(s.r=='goal')put(s.x,Math.min(318,s.y+d*d*700),.45);else put(s.x+(s.x-320)*d,s.y-d*70,.4);if(d>.95){shot=null;$('#plug').setAttribute('visibility','hidden');put(320,452,1)}}}
+ gl.setAttribute('transform',`translate(${gx.toFixed(1)} ${(330-gy).toFixed(1)}) scale(${GS})`)});
+$('#aims').innerHTML=['左上','右上','左下','右下','五洞'].map(a=>`<button>${a}</button>`).join('');
+[...$('#aims').children].forEach((b,i)=>b.onclick=()=>{const r=()=>Math.random()*26-13;i==4?shoot(gx+r()*.9,300):shoot((i%2?488:152)+r(),(i<2?104:290)+r())});
+
+$('#again').onclick=()=>{$('#plug').setAttribute('visibility','hidden');goals=shots=0;log=[];shot=null;put(320,452,1);$('#say').textContent='轮到你了';board()};board();
+
+/* badminton */
+const court=$('#court');let W=900,H=520,rx=450,key=0,sh=null,rally=0,bb=store.get('ka-bad')||0,swing=0;
+const size=()=>{H=520;W=Math.max(380,court.clientWidth/court.clientHeight*H);court.setAttribute('viewBox',`0 0 ${W} ${H}`);rx=clamp(rx,60,W-60);let m='';for(let x=0;x<=W;x+=20)m+=`M${x} 190V292`;for(let y=190;y<=292;y+=17)m+=`M0 ${y}H${W}`;
+ court.innerHTML=`<path d="${m}" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/><path d="M0 178H${W}V192H0Z" fill="#fff"/><path d="M0 500H${W}M${W*.12} 520L${W*.24} 300H${W*.76}L${W*.88} 520M${W/2} 300V520" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+<ellipse id="shade" cy="500" rx="26" ry="6" fill="#0005"/><g id="rk"><path d="M0 40V150" stroke="#0b0b0b" stroke-width="7"/><path d="M0 108V166" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M-14 24L0 54L14 24" fill="none" stroke="#0b0b0b" stroke-width="7"/><ellipse rx="66" ry="30" fill="#ffffff2b" stroke="#0b0b0b" stroke-width="8"/><path d="M-50-18V18M-36-24V24M-22-27V27M-8-29V29M8-29V29M22-27V27M36-24V24M50-18V18M-56-14H56M-63 0H63M-56 14H56" stroke="#fff" stroke-width="1.5"/></g>
+<g id="sc"><path d="M-9-8L-26-56Q0-66 26-56L9-8Z" fill="#fff" stroke="#0b0b0b" stroke-width="3"/><path d="M-4-10L-13-60M0-10V-62M4-10L13-60M-15-28Q0-34 15-28M-20-42Q0-50 20-42" fill="none" stroke="#0b0b0b" stroke-width="2"/><path d="M-11-10H11V0A11 12 0 0 1-11 0Z" fill="#fff" stroke="#0b0b0b" stroke-width="3"/><path d="M-11-10H11V-3H-11Z" fill="#0b0b0b"/></g>`};
+const bro=new ResizeObserver(()=>size());size();bro.observe(court);
+const btxt=s=>$('#bbest').textContent=(s||'')+(bb?`你的最高纪录 ${bb} 拍`:'');btxt();
+$('#serve').onclick=()=>{rally=0;$('#rally').textContent=0;sh={x:W/2,y:60,vx:0,vy:0};btxt();$('#serve').textContent='重新发球'};
+court.addEventListener('pointermove',e=>{rx=clamp(local(court,e).x,50,W-50)});court.addEventListener('pointerdown',e=>{rx=clamp(local(court,e).x,50,W-50);if(!sh)$('#serve').click()});
+addEventListener('keydown',e=>{if(sh&&(e.key=='ArrowLeft'||e.key=='ArrowRight')){key=e.key=='ArrowLeft'?-1:1;e.preventDefault()}});addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))key=0});
+loop(court,(t,dt)=>{rx=clamp(rx+key*620*dt,50,W-50);swing=Math.max(0,swing-dt*5);
+ let x=W/2,y=150+(calm?0:Math.sin(t*.002)*12),a=0;
+ if(sh){const g=700+rally*14,vt=470+rally*12,v=Math.hypot(sh.vx,sh.vy),k=g/(vt*vt)*v;sh.vx-=sh.vx*k*dt*.5;sh.vy+=(g-sh.vy*k)*dt;const py=sh.y;sh.x+=sh.vx*dt;sh.y+=sh.vy*dt;
+  if(sh.x<30||sh.x>W-30){sh.x=clamp(sh.x,30,W-30);sh.vx*=-.8}
+  if(sh.vy>0&&py<378&&sh.y>=352&&Math.abs(sh.x-rx)<74){const o=(sh.x-rx)/74;sh.y=352;sh.vy=-(1080+Math.random()*160+rally*12);sh.vx=o*330+(Math.random()-.5)*(260+rally*22);rally++;swing=1;$('#rally').textContent=rally}
+  x=sh.x;y=sh.y;a=Math.atan2(sh.vy,sh.vx)*180/Math.PI-90;if(Math.abs(sh.vy)<60)a*=Math.abs(sh.vy)/60;
+  if(sh.y>496){const n=rally>bb;if(n){bb=rally;store.set('ka-bad',bb)}btxt(n?'新纪录。':'落地了。');sh=null}}
+ court.querySelector('#sc').setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);court.querySelector('#shade').setAttribute('cx',x);
+ court.querySelector('#rk').setAttribute('transform',`translate(${rx} ${370-swing*26}) rotate(${(rx/W-.5)*-14})`)});
+
+/* bookshelf: every book changes the land above it */
+// 书名, 高, 书脊色, 字色, 天空, 地平线的光, 山的亮面, 大地, 标题色
+const books=[
+ ['精灵宝钻',380,'#f5f5f5','#0b0b0b','#0b0d18','#3f5c9c','#5d6785','#05060c','#fff'],
+ ['贝伦与露西恩',330,'#2f5f9e','#fff','#10243a','#4f86b8','#4b6c8e','#08131f','#fff'],
+ ['胡林的子女',350,'#d9041a','#fff','#7d0410','#ff5a3c','#b3202a','#170204','#fff'],
+ ['刚多林的陷落',316,'#dcebf4','#24485c','#8fbdd6','#ffffff','#e9f3f8','#24485c','#0b0b0b'],
+ ['未完的传说',364,'#1c7f96','#fff','#0d4a5e','#5cc3d1','#2c7f92','#06242f','#fff'],
+ ['霍比特人',296,'#2e8a4a','#fff','#f4d58d','#f08a3a','#8fae5c','#2b4a26','#0b0b0b'],
+ ['魔戒',396,'#4a1a0a','#ffc24a','#1b0604','#ff4a12','#6e1a0c','#0b0504','#fff'],
+ ['中洲历史',372,'#c79a2e','#0b0b0b','#17171f','#7a7a98','#4a4a5e','#0a0a10','#fff']];
+$('#shelf').innerHTML=books.map(b=>`<button style="height:${b[1]}px;--k:${b[2]};--t:${b[3]}"><span>${b[0]}</span><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-50L9-16L24-24L16-9L50 0L16 9L24 24L9 16L0 50L-9 16L-24 24L-16 9L-50 0L-16-9L-24-24L-9-16Z"/></svg></button>`).join('');
+const land=$('#land'),R=k=>{const s=Math.sin(k*127.1+3)*43758.5;return s-Math.floor(s)};let now=6;
+const ridge=(base,st,ht,seed,dip)=>{let o='',n=seed;for(let x=-560;x<1800;x+=st*(.62+R(++n)*.45)){const w=st*(.72+R(n+9)*.3),d=Math.min(1,.42+Math.abs(x-600)/dip),h=ht*(.6+R(n+50)*.6)*d,px=x+(R(n+4)-.5)*w*.3;let l='';for(let i=1;i<=7;i++){const q=i/7;l+=`L${(px+(x-px)*q+(i%2?-1:1)*w*(.05+.13*q*R(n*7+i))).toFixed(1)} ${(base-h+h*(q-.05)).toFixed(1)}`}
+ o+=`<path class="gr" d="M${x-w-5} ${base+3}L${px} ${base-h-7}L${x+w+5} ${base+3}V720H${x-w-5}Z"/><path class="lit" d="M${x-w} ${base}L${px} ${base-h}${l}L${x} ${base}Z"/>`}return o};
+$('#far').innerHTML=ridge(590,150,330,3,520);$('#near').innerHTML=ridge(690,120,190,40,420)+'<path class="gr" d="M-600 684H1800V720H-600Z"/>';
+{let o='',n=0;const grow=(x,y,a,l,w,c,g,d)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="${c}" stroke-width="${w.toFixed(1)}"/>`;
+  if(d<3)for(let i=0;i<2;i++)o+=`<circle cx="${(X+R(++n)*26-13).toFixed(1)}" cy="${(Y+R(++n)*26-13).toFixed(1)}" r="${(3+R(++n)*5).toFixed(1)}" fill="${g}" stroke="none"/>`;
+  if(d)[-1,1].forEach(s=>grow(X,Y,a+s*(.3+R(++n)*.28),l*(.74+R(++n)*.1),w*.66,c,g,d-1))};
+ grow(462,650,-1.62,112,30,'#dfe6f2','#fff',6);grow(738,650,-1.52,112,30,'#d9a62e','#ffe27a',6);
+ $('#trees').innerHTML=`<circle cx="450" cy="330" r="190" fill="#dfe6f2" opacity=".13"/><circle cx="750" cy="330" r="190" fill="#ffc21a" opacity=".16"/><g stroke-linecap="round" fill="none">${o}</g>`}
+const pick=i=>{now=i;const b=books[i],s=$('#books').style;['--sky','--glow','--lit','--gr','--tx'].forEach((k,j)=>s.setProperty(k,b[4+j]));land.querySelectorAll('.m').forEach(g=>g.classList.toggle('on',g.dataset.b==i));[...$('#shelf').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};
+[...$('#shelf').children].forEach((b,i)=>b.onclick=()=>pick(i));pick(6);
+
+/* the Eye: it watches the pointer, and wanders when you hide */
+const lid=$('#lid');let prey=null,seen=-9e9,ex=0,ey=0,ba=.6;
+addEventListener('pointermove',e=>{prey=e;seen=performance.now()},{passive:true});
+const wink=()=>{lid.classList.add('shut');setTimeout(()=>lid.classList.remove('shut'),170)};
+lid.addEventListener('click',wink);lid.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();wink()}});
+const watch=t=>{if(now!=6)return;let dx=Math.cos(t*.0005)*500,dy=170+Math.sin(t*.0009)*150;if(prey&&t-seen<3500){const p=local(land,prey);dx=p.x-600;dy=p.y-196}
+ const d=Math.hypot(dx,dy)||1,m=Math.min(1,d/260);ex+=(dx/d*m*46-ex)*.12;ey+=(dy/d*m*17-ey)*.12;let a=Math.atan2(dy,dx)-ba;a=Math.atan2(Math.sin(a),Math.cos(a));ba+=a*.07;
+ $('#iris').setAttribute('transform',`translate(${ex.toFixed(1)} ${ey.toFixed(1)})`);$('#beam').setAttribute('transform',`translate(600 196) rotate(${(ba*180/Math.PI).toFixed(1)})`)};
+if(calm)watch(900);else{loop(land,watch);setInterval(()=>{if(now==6&&Math.random()<.5)wink()},4200)}
+
+/* ship, Rocky and robots */
+const rk=$('#rocky'),hi=()=>{rk.classList.remove('hi');void rk.getBoundingClientRect();rk.classList.add('hi')};rk.onclick=hi;rk.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();hi()}};
+$('#beb').onclick=$('#beebot').onclick=()=>$('#beb').setAttribute('aria-pressed',!$('#beebot').classList.toggle('on'));
+const flip=(btn,el,cls,a,b)=>{const f=()=>{const on=el.classList.toggle(cls);btn.setAttribute('aria-pressed',on);btn.textContent=on?b:a};btn.onclick=f;el.onclick=f};
+flip($('#grav'),$('#space'),'run','启动人工重力','停止旋转');const bots=[...document.querySelectorAll('.bots .bot')],tf=$('#tf'),tl=()=>{const on=bots.every(b=>b.classList.contains('on'));tf.setAttribute('aria-pressed',on);};
+bots.forEach(b=>b.onclick=()=>{b.classList.toggle('on');tl()});tl();tf.onclick=()=>{const on=!bots.every(b=>b.classList.contains('on'));bots.forEach((b,i)=>setTimeout(()=>{b.classList.toggle('on',on);tl()},i*180))};
+}
+</script>
+</body>
+</html>
